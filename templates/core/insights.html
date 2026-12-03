@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Insights &amp; Case Studies | Mokawa Group{% endblock %}
+{% block meta_description %}Case studies and short briefs for hospitality owners across Kenya—leases, coastal seasons, short-stay economics, and how Mokawa runs the rooms.{% endblock %}
+{% block body_class %}page-insights{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <h1 class="page-hero__title">What we’ve learned running rooms in Kenya.</h1>
+    <p class="page-hero__sub">
+      Documented turnarounds from properties we operate, plus short briefs on leases, coastal seasons, and distribution choices that actually move the month.
+    </p>
+  </div>
+</section>
+
+<section class="insights-index section" aria-labelledby="insights-featured-heading">
+  <div class="insights-index__shell">
+    {% if case_study or insight_list %}
+      {% if case_study %}
+      <article class="insights-featured">
+        <a class="insights-featured__media" href="{% url 'core:insight_detail' case_study.slug %}" tabindex="-1" aria-hidden="true">
+          {% if case_study.image %}
+          <img
+            src="{{ case_study.image.url }}"
+            alt=""
+            width="1200"
+            height="900"
+            sizes="(min-width: 900px) 55vw, 100vw"
+            loading="lazy"
+            decoding="async"
+          >
+          {% endif %}
+        </a>
+        <div class="insights-featured__body">
+          <p class="insights-featured__meta">
+            Case study · {{ case_study.published_label }} · {{ case_study.author }}
+          </p>
+          <h2 id="insights-featured-heading" class="insights-featured__title">
+            <a href="{% url 'core:insight_detail' case_study.slug %}">{{ case_study.title }}</a>
+          </h2>
+          <p class="insights-featured__place">{{ case_study.property_name }} · {{ case_study.location }}</p>
+          <p class="insights-featured__summary">{{ case_study.summary }}</p>
+          <a class="text-link" href="{% url 'core:insight_detail' case_study.slug %}">Read case study</a>
+        </div>
+      </article>
+      {% endif %}
+
+      {% if insight_list %}
+      <header class="insights-briefs__header">
+        <h2 id="insights-briefs-heading" class="insights-briefs__title">More insights</h2>
+        <p class="insights-briefs__sub">Case studies and owner briefs—deal structures, coastal cash flow, and how the rooms actually get filled.</p>
+      </header>
+
+      <div class="insights-briefs__list" aria-labelledby="insights-briefs-heading">
+        {% for item in insight_list %}
+        <article class="insights-brief">
+          <a class="insights-brief__media" href="{% url 'core:insight_detail' item.slug %}" tabindex="-1" aria-hidden="true">
+            {% if item.image %}
+            <img
+              src="{{ item.image.url }}"
+              alt=""
+              width="640"
+              height="480"
+              sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 100vw"
+              loading="lazy"
+              decoding="async"
+            >
+            {% endif %}
+          </a>
+          <div class="insights-brief__body">
+            {% if item.kind == "case_study" %}
+            <p class="insights-brief__meta">
+              Case study · {{ item.published_label }} · {{ item.author }}
+            </p>
+            <h3 class="insights-brief__title">
+              <a href="{% url 'core:insight_detail' item.slug %}">{{ item.title }}</a>
+            </h3>
+            {% if item.property_name %}
+            <p class="insights-brief__place">{{ item.property_name }}{% if item.location %} · {{ item.location }}{% endif %}</p>
+            {% endif %}
+            <p class="insights-brief__summary">{{ item.summary }}</p>
+            <a class="text-link" href="{% url 'core:insight_detail' item.slug %}">Read case study</a>
+            {% else %}
+            <p class="insights-brief__meta">
+              {{ item.published_label }} · {{ item.author }}{% if item.read_time %} · {{ item.read_time }}{% endif %}
+            </p>
+            <h3 class="insights-brief__title">
+              <a href="{% url 'core:insight_detail' item.slug %}">{{ item.title }}</a>
+            </h3>
+            <p class="insights-brief__summary">{{ item.summary }}</p>
+            <a class="text-link" href="{% url 'core:insight_detail' item.slug %}">Read brief</a>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% else %}
+      {% url 'core:contact' as partner_url %}
+      {% include "partials/empty_state.html" with title="Insights are on the way." copy="Case studies and owner briefs will show up here as we publish them. Meanwhile, we’re happy to review a property." cta_href=partner_url|add:"?tab=owner" cta_label="Request a property assessment" class="empty-state--section" %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-banner" aria-labelledby="insights-cta">
+  <div class="cta-banner__shell cta-banner__inner">
+    <div>
+      <p class="cta-banner__sub">Own a hotel, resort, or apartment block that’s underperforming?</p>
+      <h2 id="insights-cta" class="cta-banner__title">Send it through for a clear next step.</h2>
+    </div>
+    <a class="btn btn--primary cta-banner__btn" href="{% url 'core:contact' %}?tab=owner">Request a property assessment</a>
+  </div>
+</section>
+
+{% endblock %}

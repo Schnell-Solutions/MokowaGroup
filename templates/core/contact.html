@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | Mokawa Group{% endblock %}
+{% block meta_description %}Send your property to Mokawa Group — we’ll reply within one business day with next steps. Guests can also inquire about stays, corporate bookings, and events.{% endblock %}
+{% block body_class %}page-contact{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <h1 class="page-hero__title">Send your property — we’ll reply within one business day.</h1>
+    <p class="page-hero__sub">
+      A short note is enough. Founders review every owner submission and come back with clear next steps. Guests can book or ask about stays and events below.
+    </p>
+  </div>
+</section>
+
+<section class="section contact-section">
+  <div class="container contact-layout">
+    <div class="lead-form" data-lead-form data-active-tab="{{ active_tab }}">
+      {% if form_error %}
+      <div class="form-errors" role="alert">{{ form_error }}</div>
+      {% endif %}
+
+      <div class="lead-form__tabs" role="tablist" aria-label="Inquiry type">
+        <button
+          class="lead-form__tab{% if active_tab == 'owner' %} is-active{% endif %}"
+          type="button"
+          role="tab"
+          aria-selected="{% if active_tab == 'owner' %}true{% else %}false{% endif %}"
+          aria-controls="panel-owner"
+          id="tab-owner"
+          data-tab="owner"
+        >
+          Property owners
+        </button>
+        <button
+          class="lead-form__tab{% if active_tab == 'guest' %} is-active{% endif %}"
+          type="button"
+          role="tab"
+          aria-selected="{% if active_tab == 'guest' %}true{% else %}false{% endif %}"
+          aria-controls="panel-guest"
+          id="tab-guest"
+          data-tab="guest"
+        >
+          Guests &amp; bookings
+        </button>
+      </div>
+
+      <div
+        class="lead-form__panel{% if active_tab == 'owner' %} is-active{% endif %}"
+        id="panel-owner"
+        role="tabpanel"
+        aria-labelledby="tab-owner"
+        data-panel="owner"
+        {% if active_tab != 'owner' %}hidden{% endif %}
+      >
+        <form method="post" action="{% url 'core:contact' %}?tab=owner" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="owner">
+
+          {% if owner_form.non_field_errors %}
+          <div class="form-errors">{{ owner_form.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="form-grid">
+            <div class="field field--hp" aria-hidden="true">
+              <label for="{{ owner_form.company_website.id_for_label }}">{{ owner_form.company_website.label }}</label>
+              {{ owner_form.company_website }}
+            </div>
+            <div class="field">
+              <label for="{{ owner_form.full_name.id_for_label }}">{{ owner_form.full_name.label }}</label>
+              {{ owner_form.full_name }}
+              {{ owner_form.full_name.errors }}
+            </div>
+            <div class="field">
+              <label for="{{ owner_form.email.id_for_label }}">{{ owner_form.email.label }}</label>
+              {{ owner_form.email }}
+              {{ owner_form.email.errors }}
+            </div>
+            <div class="field">
+              <label for="{{ owner_form.phone.id_for_label }}">{{ owner_form.phone.label }}</label>
+              {{ owner_form.phone }}
+              {{ owner_form.phone.errors }}
+            </div>
+            <div class="field">
+              <label for="{{ owner_form.property_name.id_for_label }}">{{ owner_form.property_name.label }}</label>
+              {{ owner_form.property_name }}
+              {{ owner_form.property_name.errors }}
+            </div>
+            <div class="field">
+              <label for="{{ owner_form.room_count.id_for_label }}">{{ owner_form.room_count.label }}</label>
+              {{ owner_form.room_count }}
+              {{ owner_form.room_count.errors }}
+            </div>
+            <div class="field">
+              <label for="{{ owner_form.interest.id_for_label }}">{{ owner_form.interest.label }}</label>
+              {{ owner_form.interest }}
+              {{ owner_form.interest.errors }}
+            </div>
+            <div class="field field--full">
+              <label for="{{ owner_form.note.id_for_label }}">{{ owner_form.note.label }}</label>
+              {{ owner_form.note }}
+              {{ owner_form.note.errors }}
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button class="btn btn--primary" type="submit">Send property note</button>
+            <p class="form-note">
+              Confidential. Founders reply within one business day with further detail and next steps.
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <div
+        class="lead-form__panel{% if active_tab == 'guest' %} is-active{% endif %}"
+        id="panel-guest"
+        role="tabpanel"
+        aria-labelledby="tab-guest"
+        data-panel="guest"
+        {% if active_tab != 'guest' %}hidden{% endif %}
+      >
+        <form method="post" action="{% url 'core:contact' %}?tab=guest" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="guest">
+
+          {% if guest_form.non_field_errors %}
+          <div class="form-errors">{{ guest_form.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="form-grid">
+            <div class="field field--hp" aria-hidden="true">
+              <label for="{{ guest_form.company_website.id_for_label }}">{{ guest_form.company_website.label }}</label>
+              {{ guest_form.company_website }}
+            </div>
+            <div class="field field--full">
+              <label for="{{ guest_form.property_interest.id_for_label }}">{{ guest_form.property_interest.label }}</label>
+              {{ guest_form.property_interest }}
+              {{ guest_form.property_interest.errors }}
+            </div>
+            <div class="field">
+              <label for="{{ guest_form.check_in.id_for_label }}">{{ guest_form.check_in.label }}</label>
+              {{ guest_form.check_in }}
+              {{ guest_form.check_in.errors }}
+            </div>
+            <div class="field">
+              <label for="{{ guest_form.check_out.id_for_label }}">{{ guest_form.check_out.label }}</label>
+              {{ guest_form.check_out }}
+              {{ guest_form.check_out.errors }}
+            </div>
+            <div class="field">
+              <label for="{{ guest_form.guest_count.id_for_label }}">{{ guest_form.guest_count.label }}</label>
+              {{ guest_form.guest_count }}
+              {{ guest_form.guest_count.errors }}
+            </div>
+            <div class="field">
+              <label for="{{ guest_form.inquiry_type.id_for_label }}">{{ guest_form.inquiry_type.label }}</label>
+              {{ guest_form.inquiry_type }}
+              {{ guest_form.inquiry_type.errors }}
+            </div>
+            <div class="field">
+              <label for="{{ guest_form.full_name.id_for_label }}">{{ guest_form.full_name.label }}</label>
+              {{ guest_form.full_name }}
+              {{ guest_form.full_name.errors }}
+            </div>
+            <div class="field">
+              <label for="{{ guest_form.phone.id_for_label }}">{{ guest_form.phone.label }}</label>
+              {{ guest_form.phone }}
+              {{ guest_form.phone.errors }}
+            </div>
+            <div class="field field--full">
+              <label for="{{ guest_form.email.id_for_label }}">{{ guest_form.email.label }}</label>
+              {{ guest_form.email }}
+              {{ guest_form.email.errors }}
+            </div>
+            <div class="field field--full">
+              <label for="{{ guest_form.message.id_for_label }}">{{ guest_form.message.label }}</label>
+              {{ guest_form.message }}
+              {{ guest_form.message.errors }}
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button class="btn btn--primary" type="submit">Request reservation</button>
+            <p class="form-note">
+              We’ll confirm availability and reply within one business day. Prefer WhatsApp? Use the number beside this form.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <aside class="contact-aside">
+      <div class="contact-aside__block">
+        <h2 class="contact-aside__title">What happens next</h2>
+        <p class="contact-aside__text">
+          Owner notes go to the founders. You’ll hear back within one business day with questions or a clear next step—not a brochure dump.
+        </p>
+      </div>
+
+      <div class="contact-aside__block">
+        <h2 class="contact-aside__title">Direct channels</h2>
+        <ul class="contact-aside__channels">
+          <li>
+            <span>Partnerships</span>
+            <a href="mailto:{{ partnerships_email }}">{{ partnerships_email }}</a>
+          </li>
+          <li>
+            <span>Reservations</span>
+            <a href="mailto:{{ reservations_email }}">{{ reservations_email }}</a>
+          </li>
+          <li>
+            <span>Phone / WhatsApp</span>
+            <a href="tel:+254700000000">+254 700 000 000</a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% if show_thanks %}
+<div
+  class="thanks-modal"
+  data-thanks-modal
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="thanks-modal-title"
+>
+  <div class="thanks-modal__backdrop" data-thanks-close tabindex="-1"></div>
+  <div class="thanks-modal__panel">
+    <button class="thanks-modal__close" type="button" data-thanks-close aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <p class="thanks-modal__eyebrow">Message received</p>
+    <h2 id="thanks-modal-title" class="thanks-modal__title">Thank you.</h2>
+    <p class="thanks-modal__copy">
+      We’ve got your note. Someone from Mokawa will get back to you within one business day.
+    </p>
+    <button class="btn btn--primary" type="button" data-thanks-close>Back to the form</button>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

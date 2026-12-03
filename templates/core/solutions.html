@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Partnership Models &amp; Services | Mokawa Group{% endblock %}
+{% block meta_description %}Explore Mokawa Group master lease, hotel management, and property turnaround options for hotels, resorts, and serviced apartments across Kenya.{% endblock %}
+{% block body_class %}page-solutions{% endblock %}
+
+{% block content %}
+
+<section class="solutions-hero" aria-labelledby="solutions-hero-heading">
+  <div class="solutions-hero__shell">
+    <div class="solutions-hero__intro">
+      <h1 id="solutions-hero-heading" class="solutions-hero__title">
+        Partnership models built around your risk appetite.
+      </h1>
+      <div class="solutions-hero__aside">
+        <p class="solutions-hero__sub">
+          Whether you want fixed monthly rent or full profit upside while we run the rooms, we structure deals around what your property needs.
+        </p>
+        <a class="text-link text-link--accent" href="{% url 'core:contact' %}?tab=owner">Request a property assessment</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="solutions-jump" aria-label="Partnership models">
+  <div class="solutions-jump__shell">
+    <a class="solutions-jump__link" href="#leasing">
+      <span class="solutions-jump__short">Lease</span>
+      <span class="solutions-jump__full">Master Lease</span>
+    </a>
+    <a class="solutions-jump__link" href="#management">
+      <span class="solutions-jump__short">Management</span>
+      <span class="solutions-jump__full">Hotel Management</span>
+    </a>
+    <a class="solutions-jump__link" href="#advisory">
+      <span class="solutions-jump__short">Turnaround</span>
+      <span class="solutions-jump__full">Launch &amp; Turnaround</span>
+    </a>
+    <a class="solutions-jump__link" href="#compare">
+      <span class="solutions-jump__short">Compare</span>
+      <span class="solutions-jump__full">Compare</span>
+    </a>
+  </div>
+</nav>
+
+<section class="solutions-model section" id="leasing" aria-labelledby="leasing-heading">
+  <div class="solutions-model__shell">
+    <div class="solutions-model__copy">
+      <h2 id="leasing-heading" class="solutions-model__title">Master Lease</h2>
+      <p class="solutions-model__lead">
+        Mokawa becomes your long-term tenant and pays agreed rent on a fixed schedule. We take payroll, utilities, repairs, and filling the rooms—so your income stays predictable.
+      </p>
+      <a class="text-link text-link--accent solutions-model__cta" href="{% url 'core:contact' %}?tab=owner">Discuss a lease for your property</a>
+    </div>
+
+    <figure class="solutions-model__media">
+      <img
+        src="{% static 'images/properties/silver-rock.webp' %}"
+        alt="Boutique resort suited to a master lease"
+        width="1400"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      >
+    </figure>
+
+    <aside class="solutions-fit">
+      <h3 class="solutions-fit__label">Best when</h3>
+      <p class="solutions-fit__text">
+        You want steady rent and less day-to-day involvement—hotels, apartments, or cottages with sound bones and clear title.
+      </p>
+    </aside>
+
+    <ul class="solutions-points">
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">Your money</h3>
+        <p class="solutions-point__text">Agreed rent on a set schedule, month after month—not tied to a quiet midweek.</p>
+      </li>
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">Who carries risk</h3>
+        <p class="solutions-point__text">We carry payroll, opex, and market risk. You keep ownership of the building.</p>
+      </li>
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">What you keep</h3>
+        <p class="solutions-point__text">The asset and a clear lease. Daily rooms, staffing, and sales sit with us.</p>
+      </li>
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">What we run</h3>
+        <p class="solutions-point__text">Front office, housekeeping, F&amp;B, upkeep, OTAs, and corporate accounts.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="solutions-model solutions-model--dark section" id="management" aria-labelledby="management-heading">
+  <div class="solutions-model__shell">
+    <div class="solutions-model__copy">
+      <h2 id="management-heading" class="solutions-model__title">Hotel Management</h2>
+      <p class="solutions-model__lead">
+        You keep the books and the upside. We run the property on the ground, price the rooms, train the team, and send clean monthly packs under a performance-aligned fee.
+      </p>
+      <a class="text-link text-link--on-dark solutions-model__cta" href="{% url 'core:contact' %}?tab=owner">Ask about management fees</a>
+    </div>
+
+    <figure class="solutions-model__media">
+      <img
+        src="{% static 'images/edge/rooms.webp' %}"
+        alt="Guest rooms run to Mokawa operating standards"
+        width="1400"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      >
+    </figure>
+
+    <aside class="solutions-fit">
+      <h3 class="solutions-fit__label">Best when</h3>
+      <p class="solutions-fit__text">
+        You want the operating upside and stay close to the numbers—while someone else owns the daily floor.
+      </p>
+    </aside>
+
+    <ul class="solutions-points">
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">Your money</h3>
+        <p class="solutions-point__text">You keep revenue and profit after fees. We earn when the property performs.</p>
+      </li>
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">Who carries risk</h3>
+        <p class="solutions-point__text">You fund opex and working capital. We answer for standards, pricing, and the pack.</p>
+      </li>
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">What you keep</h3>
+        <p class="solutions-point__text">Ownership, the P&amp;L, and monthly numbers you can inspect—occupancy, costs, cash.</p>
+      </li>
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">What we run</h3>
+        <p class="solutions-point__text">Guest floor, F&amp;B control, dynamic rates, corporate sales, hiring, and reporting.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="solutions-model section" id="advisory" aria-labelledby="advisory-heading">
+  <div class="solutions-model__shell">
+    <div class="solutions-model__copy">
+      <h2 id="advisory-heading" class="solutions-model__title">Pre-Opening &amp; Turnaround</h2>
+      <p class="solutions-model__lead">
+        For a new build about to open, or a property that has drifted. We fix what guests feel first, set the budget, and get rooms selling—then hand into a lease or management deal if that fits.
+      </p>
+      <a class="text-link text-link--accent solutions-model__cta" href="{% url 'core:contact' %}?tab=owner">Request a property review</a>
+    </div>
+
+    <figure class="solutions-model__media">
+      <img
+        src="{% static 'images/properties/paradise-farm.webp' %}"
+        alt="Property prepared for launch or turnaround"
+        width="1400"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      >
+    </figure>
+
+    <aside class="solutions-fit">
+      <h3 class="solutions-fit__label">Best when</h3>
+      <p class="solutions-fit__text">
+        Soft launch is ahead, or occupancy and costs need a reset before a longer operating partnership.
+      </p>
+    </aside>
+
+    <ul class="solutions-points">
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">Your money</h3>
+        <p class="solutions-point__text">Rate study and cash projections so spend goes where it lifts demand—not vanity works.</p>
+      </li>
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">Who carries risk</h3>
+        <p class="solutions-point__text">You fund the turnaround. We set the plan, priorities, and operating rhythm.</p>
+      </li>
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">What you keep</h3>
+        <p class="solutions-point__text">A clearer asset: manuals, trained core staff, and a path into lease or management.</p>
+      </li>
+      <li class="solutions-point">
+        <h3 class="solutions-point__title">What we run</h3>
+        <p class="solutions-point__text">Prioritized works, hiring, launch marketing, soft-launch stays, then handover.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="solutions-compare section" id="compare" aria-labelledby="compare-heading">
+  <div class="solutions-compare__shell">
+    <header class="solutions-compare__header">
+      <h2 id="compare-heading" class="solutions-compare__title">Lease vs. management at a glance</h2>
+      <p class="solutions-compare__sub">
+        Rent, risk, payroll, and who keeps the upside—side by side.
+      </p>
+    </header>
+
+    {% if comparison_rows %}
+    <div class="compare-table solutions-compare__table" role="table" aria-label="Master Lease versus Hotel Management">
+      <div class="compare-table__head" role="row">
+        <div role="columnheader">Criteria</div>
+        <div role="columnheader">Master Lease</div>
+        <div role="columnheader">Hotel Management</div>
+      </div>
+      {% for row in comparison_rows %}
+      <div class="compare-table__row" role="row">
+        <div class="compare-table__criteria" role="cell" data-label="Criteria">{{ row.criteria }}</div>
+        <div role="cell" data-label="Master Lease">{{ row.lease }}</div>
+        <div role="cell" data-label="Management">{{ row.management }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    {% url 'core:contact' as partner_url %}
+    {% include "partials/empty_state.html" with title="Comparison coming soon." copy="We’re updating how lease and management stack up. Meanwhile, send a property note and we’ll walk you through both." cta_href=partner_url|add:"?tab=owner" cta_label="Request a property assessment" class="empty-state--section" %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="solutions-roadmap section" id="onboarding" aria-labelledby="onboarding-heading">
+  <div class="solutions-roadmap__shell">
+    <header class="solutions-roadmap__header">
+      <h2 id="onboarding-heading" class="solutions-roadmap__title">How we start</h2>
+      <p class="solutions-roadmap__sub">
+        From first conversation to live rooms—four clear steps.
+      </p>
+    </header>
+
+    {% if roadmap_steps %}
+    <ol class="solutions-roadmap__list">
+      {% for step in roadmap_steps %}
+      <li class="solutions-roadmap__step">
+        <span class="solutions-roadmap__num">{{ forloop.counter|stringformat:"02d" }}</span>
+        <h3 class="solutions-roadmap__step-title">{{ step.title }}</h3>
+        <p class="solutions-roadmap__step-copy">{{ step.copy }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    {% url 'core:contact' as partner_url %}
+    {% include "partials/empty_state.html" with title="Onboarding steps coming soon." copy="The path from first call to live rooms will land here. Ready to start? Send your property through." cta_href=partner_url|add:"?tab=owner" cta_label="Request a property assessment" class="empty-state--section" %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-banner" aria-labelledby="solutions-cta">
+  <div class="cta-banner__shell cta-banner__inner">
+    <div>
+      <p class="cta-banner__sub">Own a hotel, resort, or apartment block?</p>
+      <h2 id="solutions-cta" class="cta-banner__title">Send us your property for a clear next step.</h2>
+    </div>
+    <a class="btn btn--primary cta-banner__btn" href="{% url 'core:contact' %}?tab=owner">Request a property assessment</a>
+  </div>
+</section>
+
+{% endblock %}

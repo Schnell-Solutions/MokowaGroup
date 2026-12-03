@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ article.title }} | Mokawa Insights{% endblock %}
+{% block meta_description %}{{ article.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ article.title }} | Mokawa Insights{% endblock %}
+{% block og_description %}{{ article.summary }}{% endblock %}
+{% block twitter_title %}{{ article.title }} | Mokawa Insights{% endblock %}
+{% block twitter_description %}{{ article.summary }}{% endblock %}
+{% block og_image %}{% if article.image %}{% if site_url %}{{ site_url }}{% endif %}{{ article.image.url }}{% else %}{{ default_og_image }}{% endif %}{% endblock %}
+{% block twitter_image %}{% if article.image %}{% if site_url %}{{ site_url }}{% endif %}{{ article.image.url }}{% else %}{{ default_og_image }}{% endif %}{% endblock %}
+{% block body_class %}page-insight-detail{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ article.title|escapejs }}",
+  "description": "{{ article.summary|escapejs }}",
+  "datePublished": "{{ article.published_at|date:'Y-m-d' }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ article.author|escapejs }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ site_name|escapejs }}"
+  },
+  "mainEntityOfPage": "{{ canonical_url|escapejs }}"{% if article.image %},
+  "image": "{% if site_url %}{{ site_url }}{% endif %}{{ article.image.url }}"{% endif %}
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<article class="insight-article">
+  <div class="insight-article__shell">
+    <a class="insight-back" href="{% url 'core:insights' %}">Back to insights</a>
+
+    <header class="insight-article__header">
+      <p class="insight-article__meta">
+        {{ article.published_label }} · {{ article.author }}{% if article.author_role %}, {{ article.author_role }}{% endif %} · {{ article.read_time }}
+      </p>
+      <h1 class="insight-article__title">{{ article.title }}</h1>
+      <p class="insight-article__summary">{{ article.summary }}</p>
+    </header>
+
+    {% if article.image %}
+    <figure class="insight-article__media">
+      <img
+        src="{{ article.image.url }}"
+        alt=""
+        width="1400"
+        height="800"
+        fetchpriority="high"
+        decoding="async"
+      >
+    </figure>
+    {% endif %}
+
+    <div class="insight-article__body">
+      {% for paragraph in article.body %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="insight-article__footer">
+      <a class="text-link" href="{% url 'core:insights' %}">Back to insights</a>
+      <a class="btn btn--primary" href="{% url 'core:contact' %}?tab=owner">Talk to partnerships</a>
+    </div>
+  </div>
+</article>
+
+{% endblock %}

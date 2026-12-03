@@ -1,0 +1,7 @@
+<div class="empty-state{% if class %} {{ class }}{% endif %}" role="status">
+  {% if title %}<p class="empty-state__title">{{ title }}</p>{% endif %}
+  {% if copy %}<p class="empty-state__copy">{{ copy }}</p>{% endif %}
+  {% if cta_href and cta_label %}
+  <a class="btn btn--primary empty-state__cta" href="{{ cta_href }}">{{ cta_label }}</a>
+  {% endif %}
+</div>

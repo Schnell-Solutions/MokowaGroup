@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Mokawa Group | Hotel Leasing & Management in Kenya{% endblock %}
+{% block meta_description %}Mokawa Group leases and manages hotels, resorts, and serviced apartments across Kenya—for owners who need the rooms to pay, and guests who want a stay that holds up.{% endblock %}
+{% block og_title %}Mokawa Group | Hotel Leasing & Management in Kenya{% endblock %}
+{% block og_description %}Mokawa Group leases and manages hotels, resorts, and serviced apartments across Kenya—for owners who need the rooms to pay, and guests who want a stay that holds up.{% endblock %}
+{% block twitter_title %}Mokawa Group | Hotel Leasing & Management in Kenya{% endblock %}
+{% block twitter_description %}Mokawa Group leases and manages hotels, resorts, and serviced apartments across Kenya—for owners who need the rooms to pay, and guests who want a stay that holds up.{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+
+<section class="hero hero--bleed" aria-labelledby="hero-heading" data-hero-carousel>
+  <div class="hero__carousel" aria-hidden="true">
+    <div class="hero__slide is-active">
+      <img
+        src="{% static 'images/properties/hero-coastal.webp' %}"
+        alt=""
+        width="1600"
+        height="1000"
+        fetchpriority="high"
+        decoding="async"
+      >
+    </div>
+    <div class="hero__slide">
+      <img
+        src="{% static 'images/properties/silver-rock.webp' %}"
+        alt=""
+        width="1600"
+        height="1000"
+        loading="lazy"
+        decoding="async"
+      >
+    </div>
+    <div class="hero__slide">
+      <img
+        src="{% static 'images/properties/paradise-farm.webp' %}"
+        alt=""
+        width="1600"
+        height="1000"
+        loading="lazy"
+        decoding="async"
+      >
+    </div>
+    <div class="hero__slide">
+      <img
+        src="{% static 'images/properties/nairobi-urban.webp' %}"
+        alt=""
+        width="1600"
+        height="1000"
+        loading="lazy"
+        decoding="async"
+      >
+    </div>
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <div class="hero__layout">
+      <div class="hero__copy">
+        <h1 id="hero-heading" class="hero__headline">
+          Finished buildings still need someone who can run the rooms.
+        </h1>
+        <p class="hero__sub">
+          We lease hotels and apartments from owners, or manage them on their behalf—across Nairobi, Malindi, and Nyeri.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary btn--rounded" href="{% url 'core:contact' %}?tab=owner">Partner With Us</a>
+        </div>
+      </div>
+
+      <div class="hero__aside">
+        <div class="hero__dots" data-hero-dots role="tablist" aria-label="Hero images"></div>
+        <aside class="hero-card" aria-label="Company snapshot">
+          <ul class="hero-card__stats">
+            <li>
+              <span class="hero-card__stat-value">3</span>
+              <span class="hero-card__stat-copy">
+                <span class="hero-card__stat-label">Properties Managed</span>
+                <span class="hero-card__stat-note">Coast, highlands, and city stock</span>
+              </span>
+            </li>
+            <li>
+              <span class="hero-card__stat-value">98<span class="hero-card__stat-unit">%</span></span>
+              <span class="hero-card__stat-copy">
+                <span class="hero-card__stat-label">Guest Satisfaction</span>
+                <span class="hero-card__stat-note">From stays we operate today</span>
+              </span>
+            </li>
+            <li>
+              <span class="hero-card__stat-value">5</span>
+              <span class="hero-card__stat-copy">
+                <span class="hero-card__stat-label">Years Experience</span>
+                <span class="hero-card__stat-note">Leasing and on-site management</span>
+              </span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="thesis section" aria-labelledby="thesis-heading">
+  <div class="thesis__shell">
+    <div class="thesis__layout">
+      <header class="thesis__intro">
+        <h2 id="thesis-heading" class="thesis__title">
+          A well built hotel can still lose money if nobody is running it properly.
+        </h2>
+        <p class="thesis__lead">
+          Staff come and go, costs creep up, and owners only hear about it when the month ends badly. The building is fine. The operating rhythm is not.
+        </p>
+      </header>
+
+      <ul class="thesis__cards">
+        <li class="thesis-card thesis-card--dark">
+          <span class="thesis-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 8h6M14 8h6M8 4v6M16 4v6M4 16h16M8 12v8M16 12v8"/></svg>
+          </span>
+          <h3 class="thesis-card__title">What breaks</h3>
+          <p class="thesis-card__text">Front office, housekeeping, and F&amp;B run on habit instead of standards. Guests feel it. Reviews show it.</p>
+        </li>
+        <li class="thesis-card thesis-card--dark">
+          <span class="thesis-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 18V6M4 18h16M8 14l3-4 3 2 4-6"/></svg>
+          </span>
+          <h3 class="thesis-card__title">What it costs</h3>
+          <p class="thesis-card__text">Fifteen to twenty percent to OTAs, empty midweeks, and expense lines nobody can explain without a fight.</p>
+        </li>
+        <li class="thesis-card thesis-card--accent">
+          <span class="thesis-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
+          </span>
+          <h3 class="thesis-card__title">What gets missed</h3>
+          <p class="thesis-card__text">No shared rhythm across pricing, staffing, and procurement—so the month ends in surprises instead of a clear pack.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="models section" aria-labelledby="models-heading">
+  <div class="models__shell">
+    <header class="models__header">
+      <h2 id="models-heading" class="models__title">Pick the deal that fits how much risk you want to keep.</h2>
+      <p class="models__sub">
+        Some owners want steady rent and a clear plate. Others want the upside and stay close to the numbers. We do both.
+      </p>
+    </header>
+
+    <div class="models__grid">
+      <article class="models-card">
+        <h3 class="models-card__title">Master lease</h3>
+        <p class="models-card__text">You get agreed rent on a set schedule every month. We take payroll, utilities, repairs, and the day to day risk of running the property. Your job is ownership. Ours is making the building work for you.</p>
+        <a class="models-card__go" href="{% url 'core:solutions' %}#leasing">
+          <span class="models-card__go-label">See how leasing works</span>
+          <svg class="models-card__go-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+
+      <article class="models-card">
+        <h3 class="models-card__title">Hotel management</h3>
+        <p class="models-card__text">You keep the books and the upside. We run the property, price the rooms, hire the team, and stay in the daily detail so the month closes clean. You still see the numbers. We carry the operating load.</p>
+        <a class="models-card__go" href="{% url 'core:solutions' %}#management">
+          <span class="models-card__go-label">See how management works</span>
+          <svg class="models-card__go-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+
+      <article class="models-card models-card--featured">
+        <h3 class="models-card__title">Pre-opening &amp; turnaround</h3>
+        <p class="models-card__text">New build, soft launch, or a property that has drifted. We set the plan, hire the team, fix what guests feel first, and get rooms selling again. Clear path from stuck to steady, no guesswork left in it.</p>
+        <a class="models-card__go" href="{% url 'core:solutions' %}#advisory">
+          <span class="models-card__go-label">See advisory scope</span>
+          <svg class="models-card__go-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-preview section" aria-labelledby="portfolio-heading">
+  <div class="portfolio-preview__shell">
+    <header class="portfolio-preview__header">
+      <h2 id="portfolio-heading" class="portfolio-preview__title">Properties we run across the coast, highlands, and city.</h2>
+      {% if properties %}
+      <a class="portfolio-preview__all text-link" href="{% url 'core:portfolio' %}">View all properties</a>
+      {% endif %}
+    </header>
+
+    {% if properties %}
+    <div class="property-grid">
+      {% for property in properties %}
+      <article class="property-card property-card--home">
+        <a class="property-card__media" href="{% url 'core:property_detail' property.slug %}" aria-label="{{ property.name }}">
+          {% if property.image %}
+          <img
+            src="{{ property.image.url }}"
+            alt="{{ property.name }} in {{ property.location_short }}"
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          >
+          {% endif %}
+          <span class="property-card__loc">{{ property.location_short }}</span>
+        </a>
+        <div class="property-card__body">
+          <p class="property-card__meta">{{ property.keys }} · {{ property.category_label }}</p>
+          <h3 class="property-card__title">
+            <a href="{% url 'core:property_detail' property.slug %}">{{ property.name }}</a>
+          </h3>
+          <p class="property-card__proof">{{ property.proof }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    {% url 'core:contact' as partner_url %}
+    {% include "partials/empty_state.html" with title="Portfolio coming online." copy="We’re onboarding hotels, resorts, and apartments across Kenya. Own a property? Send it through." cta_href=partner_url|add:"?tab=owner" cta_label="Submit a property" class="empty-state--section" %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="edge section" aria-labelledby="edge-heading">
+  <div class="edge__shell">
+    <div class="edge__sticky">
+      <h2 id="edge-heading" class="edge__title">How we run the rooms once the deal is signed.</h2>
+      <p class="edge__sub">Weekly habits that fill rooms, hold costs, and give owners a clear picture—not slogans.</p>
+    </div>
+
+    <div class="edge__cards">
+      <article class="edge-card">
+        <img class="edge-card__bg" src="{% static 'images/edge/rooms.webp' %}" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="edge-card__body">
+          <span class="edge-card__num" aria-hidden="true">01</span>
+          <h3 class="edge-card__title">Fill rooms without giving them away</h3>
+          <p class="edge-card__text">Corporate accounts, direct booking, and pricing that matches the week—not a hopeful rack rate pasted on every night.</p>
+        </div>
+      </article>
+
+      <article class="edge-card">
+        <img class="edge-card__bg" src="{% static 'images/edge/dining.webp' %}" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="edge-card__body">
+          <span class="edge-card__num" aria-hidden="true">02</span>
+          <h3 class="edge-card__title">Keep food and drink from eating the profit</h3>
+          <p class="edge-card__text">Group buying, stock control, and menus the kitchen can actually deliver at a cost the P&amp;L can live with.</p>
+        </div>
+      </article>
+
+      <article class="edge-card">
+        <img class="edge-card__bg" src="{% static 'images/edge/stay.webp' %}" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="edge-card__body">
+          <span class="edge-card__num" aria-hidden="true">03</span>
+          <h3 class="edge-card__title">Make every stay feel the same</h3>
+          <p class="edge-card__text">Housekeeping, front office, and service standards so a Tuesday guest gets the same care as a Saturday one.</p>
+        </div>
+      </article>
+
+      <article class="edge-card">
+        <img class="edge-card__bg" src="{% static 'images/edge/numbers.webp' %}" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="edge-card__body">
+          <span class="edge-card__num" aria-hidden="true">04</span>
+          <h3 class="edge-card__title">Send numbers owners can use</h3>
+          <p class="edge-card__text">Monthly packs with occupancy, rate, revenue per room, costs, and cash—not a vague “things are looking up” note.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% if testimonials %}
+<section class="proof section" aria-labelledby="proof-heading">
+  <div class="proof__shell">
+    <header class="proof__header">
+      <h2 id="proof-heading" class="proof__title">What owners say once the rooms are running.</h2>
+    </header>
+
+    <div class="proof__quotes">
+      {% for t in testimonials %}
+      <blockquote class="proof-quote">
+        <span class="proof-quote__mark" aria-hidden="true">“</span>
+        <p>{{ t.quote }}</p>
+        <footer class="proof-quote__meta">
+          <cite class="proof-quote__name">{{ t.name }}</cite>
+          <span class="proof-quote__role">{{ t.role }}</span>
+        </footer>
+      </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if faqs %}
+<section class="faq section" aria-labelledby="faq-heading">
+  <div class="faq__shell">
+    <header class="faq__header">
+      <h2 id="faq-heading" class="faq__title">Questions owners ask before they send the deck.</h2>
+    </header>
+
+    <div class="faq-list">
+      {% for faq in faqs %}
+      <details class="faq-item">
+        <summary class="faq-item__q">
+          <span>{{ faq.question }}</span>
+          <span class="faq-item__icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-item__a">
+          <p>{{ faq.answer }}</p>
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="cta-banner" aria-labelledby="cta-heading">
+  <div class="cta-banner__shell cta-banner__inner">
+    <div>
+      <p class="cta-banner__sub">Own a hotel, resort, or apartment block?</p>
+      <h2 id="cta-heading" class="cta-banner__title">Send us your property for a clear next step.</h2>
+    </div>
+    <a class="btn btn--primary cta-banner__btn" href="{% url 'core:contact' %}?tab=owner">Request a property assessment</a>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ case_study.title }} | Mokawa Insights{% endblock %}
+{% block meta_description %}{{ case_study.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ case_study.title }} | Mokawa Insights{% endblock %}
+{% block og_description %}{{ case_study.summary }}{% endblock %}
+{% block twitter_title %}{{ case_study.title }} | Mokawa Insights{% endblock %}
+{% block twitter_description %}{{ case_study.summary }}{% endblock %}
+{% block og_image %}{% if case_study.image %}{% if site_url %}{{ site_url }}{% endif %}{{ case_study.image.url }}{% else %}{{ default_og_image }}{% endif %}{% endblock %}
+{% block twitter_image %}{% if case_study.image %}{% if site_url %}{{ site_url }}{% endif %}{{ case_study.image.url }}{% else %}{{ default_og_image }}{% endif %}{% endblock %}
+{% block body_class %}page-case-study{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ case_study.title|escapejs }}",
+  "description": "{{ case_study.summary|escapejs }}",
+  "datePublished": "{{ case_study.published_at|date:'Y-m-d' }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ case_study.author|escapejs }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ site_name|escapejs }}"
+  },
+  "mainEntityOfPage": "{{ canonical_url|escapejs }}"{% if case_study.image %},
+  "image": "{% if site_url %}{{ site_url }}{% endif %}{{ case_study.image.url }}"{% endif %}
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<article class="case-detail">
+  <div class="case-detail__shell">
+    <a class="insight-back" href="{% url 'core:insights' %}">Back to insights</a>
+
+    <header class="case-detail__header">
+      <p class="case-detail__meta">
+        Case study · {{ case_study.published_label }} · {{ case_study.author }}{% if case_study.author_role %}, {{ case_study.author_role }}{% endif %} · {{ case_study.period }}
+      </p>
+      <h1 class="case-detail__title">{{ case_study.title }}</h1>
+      <p class="case-detail__place">{{ case_study.property_name }} · {{ case_study.location }}</p>
+      <p class="case-detail__summary">{{ case_study.summary }}</p>
+    </header>
+
+    {% if case_study.image %}
+    <figure class="case-detail__media">
+      <img
+        src="{{ case_study.image.url }}"
+        alt="{{ case_study.property_name }} in {{ case_study.location }}"
+        width="1400"
+        height="900"
+        fetchpriority="high"
+        decoding="async"
+      >
+    </figure>
+    {% endif %}
+
+    <div class="case-detail__story">
+      <div class="case-detail__block">
+        <h2 class="case-detail__label">The asset</h2>
+        <p class="case-detail__text">{{ case_study.asset_profile }}</p>
+      </div>
+      <div class="case-detail__block">
+        <h2 class="case-detail__label">The problem</h2>
+        <p class="case-detail__text">{{ case_study.challenge }}</p>
+      </div>
+      <div class="case-detail__block">
+        <h2 class="case-detail__label">What we did</h2>
+        <p class="case-detail__text">{{ case_study.intervention }}</p>
+      </div>
+    </div>
+
+    {% if case_study.outcomes %}
+    <div class="insights-outcomes" aria-label="Measured outcomes">
+      {% if case_study.period %}
+      <p class="insights-outcomes__period">Measured over {{ case_study.period }}</p>
+      {% endif %}
+      <ul class="insights-outcomes__list">
+        {% for item in case_study.outcomes %}
+        <li class="insights-outcomes__item">
+          <span class="insights-outcomes__label">{{ item.label }}</span>
+          <p class="insights-outcomes__range">
+            <span class="insights-outcomes__before">{{ item.before }}</span>
+            <span class="insights-outcomes__arrow" aria-hidden="true">→</span>
+            <span class="insights-outcomes__after">{{ item.after }}</span>
+          </p>
+          {% if item.note %}<span class="insights-outcomes__note">{{ item.note }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div class="case-detail__footer">
+      <a class="text-link" href="{% url 'core:insights' %}">Back to insights</a>
+      <a class="btn btn--primary" href="{% url 'core:contact' %}?tab=owner">Talk to partnerships</a>
+    </div>
+  </div>
+</article>
+
+{% endblock %}

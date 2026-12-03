@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Our Portfolio | Mokawa Group{% endblock %}
+{% block meta_description %}Hotels, cottages, and serviced apartments Mokawa Group operates across Malindi, Nyeri, and Nairobi.{% endblock %}
+{% block body_class %}page-portfolio{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <h1 class="page-hero__title">Properties across the coast, highlands, and city.</h1>
+    <p class="page-hero__sub">
+      Beach resorts, highland cottages, and Nairobi apartments we operate day to day — for guests booking a stay, and for owners watching how rooms get filled.
+    </p>
+  </div>
+</section>
+
+<section class="portfolio-dir section">
+  <div class="container">
+    {% if properties %}
+    {% if categories|length > 1 %}
+    <div class="filter-tabs" role="tablist" aria-label="Property categories" data-portfolio-filters>
+      {% for cat in categories %}
+      <button
+        class="filter-tabs__btn{% if cat.id == 'all' %} is-active{% endif %}"
+        type="button"
+        role="tab"
+        aria-selected="{% if cat.id == 'all' %}true{% else %}false{% endif %}"
+        data-filter="{{ cat.id }}"
+      >
+        {{ cat.label }}
+      </button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="property-grid portfolio-dir__grid" data-property-grid>
+      {% for property in properties %}
+      <article class="property-card property-card--dir" data-category="{{ property.category_slug }}">
+        <a
+          class="property-card__media"
+          href="{% url 'core:property_detail' property.slug %}"
+          aria-label="{{ property.name }}"
+        >
+          {% if property.image %}
+          <img
+            src="{{ property.image.url }}"
+            alt="{{ property.name }} in {{ property.location_short }}"
+            width="1200"
+            height="900"
+            sizes="(min-width: 768px) 45vw, 100vw"
+            loading="lazy"
+            decoding="async"
+          >
+          {% endif %}
+          <span class="property-card__loc">{{ property.location_short }}</span>
+        </a>
+        <div class="property-card__body">
+          <p class="property-card__meta">{{ property.keys }} · {{ property.category_label }}</p>
+          <h2 class="property-card__title">
+            <a href="{% url 'core:property_detail' property.slug %}">{{ property.name }}</a>
+          </h2>
+          <p class="property-card__proof">{{ property.proof }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="portfolio-dir__empty" data-filter-empty hidden>
+      Nothing in this category yet.
+    </p>
+    {% else %}
+    {% url 'core:contact' as partner_url %}
+    {% include "partials/empty_state.html" with title="No properties listed yet." copy="As we take on hotels, resorts, and apartments, they’ll appear here. Own stock we should look at?" cta_href=partner_url|add:"?tab=owner" cta_label="Submit a property" class="empty-state--section" %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-banner" aria-labelledby="pipeline-heading">
+  <div class="cta-banner__shell cta-banner__inner">
+    <div>
+      <p class="cta-banner__sub">Next markets: Diani, Mombasa, Naivasha, and Nanyuki—plus more in Nairobi.</p>
+      <h2 id="pipeline-heading" class="cta-banner__title">We’re still adding stock.</h2>
+    </div>
+    <a class="btn btn--primary cta-banner__btn" href="{% url 'core:contact' %}?tab=owner">Submit a property</a>
+  </div>
+</section>
+
+{% endblock %}

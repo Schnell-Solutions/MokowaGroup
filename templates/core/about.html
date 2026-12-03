@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Mokawa Group{% endblock %}
+{% block meta_description %}Mokawa Group leases and manages hotels, resorts, and serviced apartments across Kenya—an operating partner for owners who need the rooms to pay.{% endblock %}
+{% block body_class %}page-about{% endblock %}
+
+{% block content %}
+
+<section class="about-hero" aria-labelledby="about-hero-heading">
+  <div class="about-hero__shell">
+    <div class="about-hero__intro">
+      <h1 id="about-hero-heading" class="about-hero__title">
+        We run hotels, resorts, and apartments for owners who need the rooms to pay.
+      </h1>
+      <div class="about-hero__aside">
+        <p class="about-hero__sub">
+          A Nairobi-built operating partner for owners across Kenya—lease, manage, or turn around.
+        </p>
+        <a class="text-link" href="{% url 'core:solutions' %}">See how we work</a>
+      </div>
+    </div>
+  </div>
+
+  <figure class="about-hero__media">
+    <img
+      src="{% static 'images/properties/hero-coastal.webp' %}"
+      alt="Coastal hospitality property operated by Mokawa Group"
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      decoding="async"
+    >
+  </figure>
+</section>
+
+<div class="about-cream-band">
+  {% if proof_stats %}
+  <section class="about-proof" aria-label="Company proof points">
+    <div class="about-proof__main">
+      <div class="about-proof__shell">
+        <div class="about-proof__card-wrapper">
+          <ul class="about-proof__stats about-proof__stats--banded">
+            {% for stat in proof_stats %}
+            <li class="about-proof__stat">
+              <span class="about-proof__value">{{ stat.value }}</span>
+              <span class="about-proof__label">{{ stat.label }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="about-belief section about-belief--cream" aria-labelledby="about-belief-heading">
+    <div class="about-belief__shell">
+      <header class="about-belief__header">
+        <h2 id="about-belief-heading" class="about-belief__title">Why we exist.</h2>
+      </header>
+
+      <div class="about-belief__grid">
+        <article class="about-belief__item">
+          <h3 class="about-belief__label">Mission</h3>
+          <p class="about-belief__text">
+            Protect and grow what the building is worth—through clear leases, disciplined management, and numbers owners can use every month.
+          </p>
+        </article>
+        <article class="about-belief__item">
+          <h3 class="about-belief__label">Vision</h3>
+          <p class="about-belief__text">
+            Be the operator owners in East Africa trust for boutique hotels, resorts, and serviced residences—steady rooms, clean books, no drama.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="about-principles section" aria-labelledby="about-principles-heading">
+  <div class="about-principles__shell">
+    <header class="about-principles__header">
+      <h2 id="about-principles-heading" class="about-principles__title">
+        How we work with owners.
+      </h2>
+      <p class="about-principles__sub">
+        Three rules behind every lease, management deal, and turnaround.
+      </p>
+    </header>
+
+    <ol class="about-principles__list about-principles__list--cards">
+      <li class="about-principle">
+        <span class="about-principle__num" aria-hidden="true">01</span>
+        <h3 class="about-principle__title">
+          Owner-aligned economics
+        </h3>
+        <p class="about-principle__text">
+          We price rooms and hold costs like the asset is ours. Sustainable operating profit beats vanity revenue every time.
+        </p>
+      </li>
+
+      <li class="about-principle">
+        <span class="about-principle__num" aria-hidden="true">02</span>
+        <h3 class="about-principle__title">
+          Local fluency, real standards
+        </h3>
+        <p class="about-principle__text">
+          Kenyan labor, supply chains, weekend travel, and corporate demand—run with the same guest and cost standards every week.
+        </p>
+      </li>
+
+      <li class="about-principle">
+        <span class="about-principle__num" aria-hidden="true">03</span>
+        <h3 class="about-principle__title">
+          Books you can inspect
+        </h3>
+        <p class="about-principle__text">
+          Clear contracts, auditable numbers, and a monthly pack—occupancy, rate, costs, cash—with no hidden markups on the side.
+        </p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="about-team section" aria-labelledby="about-team-heading">
+  <div class="about-team__shell">
+    <header class="about-team__header about-team__header--stacked">
+      <h2 id="about-team-heading" class="about-team__title">Operators first.</h2>
+      <p class="about-team__sub about-team__sub--lead">
+        The people who run our hotels every day, train the staff, and make sure every guest is looked after.
+      </p>
+    </header>
+
+    {% if team %}
+    <div class="about-team__grid about-team__grid--members">
+      {% for member in team %}
+      <article class="about-member">
+        <div class="about-member__photo">
+          {% if member.photo %}
+          <img
+            class="about-member__photo-img"
+            src="{{ member.photo.url }}"
+            alt="{{ member.photo_alt }}"
+            width="600"
+            height="800"
+            loading="lazy"
+            decoding="async"
+            onerror="this.classList.add('about-member__photo-img--hidden'); this.nextElementSibling.classList.add('about-member__fallback--visible');"
+          >
+          <div class="about-member__fallback" aria-hidden="true">{{ member.initials }}</div>
+          {% else %}
+          <div class="about-member__fallback about-member__fallback--visible" aria-hidden="true">{{ member.initials }}</div>
+          {% endif %}
+        </div>
+
+        <div class="about-member__body">
+          <div class="about-member__intro">
+            <p class="about-member__role">{{ member.role }}</p>
+            <h3 class="about-member__name">{{ member.name }}</h3>
+          </div>
+
+          <div class="about-member__detail">
+            <p class="about-member__bio">{{ member.bio }}</p>
+
+            {% if member.social_links %}
+            <div class="about-member__social">
+              {% for link in member.social_links %}
+              <a
+                href="{{ link.url }}"
+                class="about-member__social-link"
+                {% if link.url and link.url != "#" %}target="_blank" rel="noopener noreferrer"{% endif %}
+                aria-label="{{ link.label }}"
+              >
+                {% if link.network == "linkedin" %}
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                {% elif link.network == "facebook" %}
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                {% elif link.network == "instagram" %}
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                {% endif %}
+              </a>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    {% url 'core:contact' as partner_url %}
+    {% include "partials/empty_state.html" with title="Team profiles coming soon." copy="The operators behind the rooms will be listed here. For partnerships, reach the founders directly." cta_href=partner_url|add:"?tab=owner" cta_label="Partner with us" class="empty-state--section" %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-banner" aria-labelledby="about-cta-heading">
+  <div class="cta-banner__shell cta-banner__inner">
+    <div>
+      <p class="cta-banner__sub">Own a hotel, resort, or apartment block?</p>
+      <h2 id="about-cta-heading" class="cta-banner__title">Send us your property for a clear next step.</h2>
+    </div>
+    <a class="btn btn--primary cta-banner__btn" href="{% url 'core:contact' %}?tab=owner">Request a property assessment</a>
+  </div>
+</section>
+
+{% endblock %}

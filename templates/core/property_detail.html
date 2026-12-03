@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ property.name }} | Mokawa Group{% endblock %}
+{% block meta_description %}{{ property.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ property.name }} | Mokawa Group{% endblock %}
+{% block og_description %}{{ property.summary }}{% endblock %}
+{% block og_image %}{% if property.image %}{% if site_url %}{{ site_url }}{% endif %}{{ property.image.url }}{% else %}{{ default_og_image }}{% endif %}{% endblock %}
+{% block twitter_title %}{{ property.name }} | Mokawa Group{% endblock %}
+{% block twitter_description %}{{ property.summary }}{% endblock %}
+{% block twitter_image %}{% if property.image %}{% if site_url %}{{ site_url }}{% endif %}{{ property.image.url }}{% else %}{{ default_og_image }}{% endif %}{% endblock %}
+{% block body_class %}page-property{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "name": "{{ property.name|escapejs }}",
+  "description": "{{ property.summary|escapejs }}",
+  "url": "{{ canonical_url|escapejs }}",
+  "image": "{% if property.image %}{% if site_url %}{{ site_url }}{% endif %}{{ property.image.url }}{% else %}{{ default_og_image }}{% endif %}",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "{{ property.location_short|escapejs }}",
+    "addressCountry": "KE"
+  }{% if property.latitude and property.longitude %},
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": {{ property.latitude }},
+    "longitude": {{ property.longitude }}
+  }{% endif %}{% if property.reservations_email %},
+  "email": "{{ property.reservations_email|escapejs }}"{% endif %}
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<section class="prop-hero" aria-labelledby="prop-hero-heading">
+  <div class="prop-hero__shell">
+    <a class="insight-back" href="{% url 'core:portfolio' %}">Back to properties</a>
+    <div class="prop-hero__intro">
+      <div>
+        <p class="prop-hero__meta">{{ property.category_label }} · {{ property.location_short }}</p>
+        <h1 id="prop-hero-heading" class="prop-hero__title">{{ property.name }}</h1>
+      </div>
+      <div class="prop-hero__aside">
+        <p class="prop-hero__summary">{{ property.summary }}</p>
+        <div class="prop-hero__ctas">
+          <a class="btn btn--primary" href="{% url 'core:contact' %}?tab=guest&amp;property={{ property.slug }}">Book a Stay</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if property.image %}
+  <figure class="prop-hero__media">
+    <img
+      src="{{ property.image.url }}"
+      alt="{{ property.name }} in {{ property.location_short }}"
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      decoding="async"
+    >
+  </figure>
+  {% endif %}
+</section>
+
+{% if property.facts %}
+<section class="prop-facts" aria-label="Property quick facts">
+  <div class="prop-facts__shell">
+    <ul class="prop-facts__list">
+      {% for fact in property.facts %}
+      <li class="prop-facts__item">
+        <span class="prop-facts__value">{{ fact.value }}</span>
+        <span class="prop-facts__label">{{ fact.label }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if property.guest_narrative or property.guest_points %}
+<section class="prop-stay section" aria-labelledby="prop-stay-heading">
+  <div class="prop-stay__shell">
+    <div class="prop-stay__intro">
+      <h2 id="prop-stay-heading" class="prop-stay__title">What the stay feels like</h2>
+      {% if property.guest_narrative %}
+      <p class="prop-stay__lead">{{ property.guest_narrative }}</p>
+      {% endif %}
+    </div>
+
+    {% if property.guest_points %}
+    <ol class="prop-stay__points">
+      {% for point in property.guest_points %}
+      <li class="prop-stay__point">
+        <span class="prop-stay__num" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+        <p class="prop-stay__point-text">{{ point }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if property.ops_highlight %}
+<section class="prop-ops section" aria-labelledby="prop-ops-heading">
+  <div class="prop-ops__shell">
+    <h2 id="prop-ops-heading" class="prop-ops__title">How Mokawa runs it</h2>
+    <div class="prop-ops__body">
+      <p class="prop-ops__text">{{ property.ops_highlight }}</p>
+      <a class="text-link text-link--on-dark" href="{% url 'core:contact' %}?tab=owner">Talk about a similar property</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if property.accommodations or property.facilities %}
+<section class="prop-rooms section" aria-labelledby="prop-rooms-heading">
+  <div class="prop-rooms__shell">
+    <header class="prop-rooms__header">
+      <h2 id="prop-rooms-heading" class="prop-rooms__title">Rooms and what’s on site</h2>
+      <p class="prop-rooms__sub">The layouts guests book, and the pieces that make the stay hold together.</p>
+    </header>
+
+    {% if property.accommodations %}
+    <div class="prop-rooms__grid">
+      {% for room in property.accommodations %}
+      <article class="prop-room{% if room.image %} prop-room--photo{% endif %}">
+        {% if room.image %}
+        <img
+          class="prop-room__bg"
+          src="{% static room.image %}"
+          alt=""
+          width="1200"
+          height="800"
+          loading="lazy"
+          decoding="async"
+        >
+        {% endif %}
+        <div class="prop-room__body">
+          <span class="prop-room__num" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+          <h3 class="prop-room__name">{{ room.name }}</h3>
+          {% if room.size %}<p class="prop-room__size">{{ room.size }}</p>{% endif %}
+          <p class="prop-room__detail">{{ room.detail }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if property.facilities %}
+    <div class="prop-on-site">
+      <h3 class="prop-on-site__title">On site</h3>
+      <ul class="prop-on-site__list">
+        {% for item in property.facilities %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if property.gallery_images.all %}
+<section class="prop-gallery section" aria-labelledby="prop-gallery-heading">
+  <div class="prop-gallery__shell">
+    <header class="prop-gallery__header">
+      <h2 id="prop-gallery-heading" class="prop-gallery__title">A look around</h2>
+    </header>
+
+    <div class="prop-gallery__grid" data-gallery>
+      {% for item in property.gallery_images.all %}
+      <button
+        class="prop-gallery__cell{% if forloop.first %} prop-gallery__cell--lead{% endif %}"
+        type="button"
+        data-lightbox-open
+        aria-label="Open gallery image {{ forloop.counter }}"
+      >
+        <img
+          src="{{ item.image.url }}"
+          alt="{{ property.name }} — photo {{ forloop.counter }}"
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        >
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="prop-location section" aria-labelledby="prop-location-heading">
+  <div class="prop-location__shell">
+    <div class="prop-location__copy">
+      <h2 id="prop-location-heading" class="prop-location__title">How to get here</h2>
+      {% if property.directions %}
+      <p class="prop-location__lead">{{ property.directions }}</p>
+      {% endif %}
+      {% if property.reservations_email %}
+      <p class="prop-location__contact">
+        Direct reservations:
+        <a class="text-link" href="mailto:{{ property.reservations_email }}">{{ property.reservations_email }}</a>
+      </p>
+      {% endif %}
+      <p class="prop-location__place">{{ property.location }}</p>
+      <p class="prop-location__keys">{{ property.keys }} · {{ property.category_label }}</p>
+    </div>
+
+    {% if map_embed_url %}
+    <div class="prop-map">
+      <iframe
+        class="prop-map__frame"
+        title="Map showing {{ property.name }} near {{ property.location }}"
+        src="{{ map_embed_url }}"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-banner" aria-labelledby="prop-cta-heading">
+  <div class="cta-banner__shell cta-banner__inner">
+    <div>
+      <p class="cta-banner__sub">Ready to book, or looking at a property like this?</p>
+      <h2 id="prop-cta-heading" class="cta-banner__title">Send a note — we’ll take the next step.</h2>
+    </div>
+    <div class="prop-cta__actions">
+      <a class="btn btn--primary cta-banner__btn" href="{% url 'core:contact' %}?tab=guest&amp;property={{ property.slug }}">Book a Stay</a>
+      <a class="btn btn--outline cta-banner__btn" href="{% url 'core:contact' %}?tab=owner">Submit a property</a>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" data-lightbox hidden>
+  <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close gallery">Close</button>
+  <div class="lightbox__stage" data-lightbox-stage></div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% load static %}
+<header class="site-header" id="site-header" role="banner">
+  <div class="site-header__container">
+    <a class="brand" href="{% url 'core:home' %}" aria-label="Mokawa Group home">
+      <img
+        class="brand__logo"
+        src="{% static 'images/mokawagroup.png' %}"
+        alt="Mokawa Group"
+        width="278"
+        height="48"
+        decoding="async"
+      >
+    </a>
+
+    {% with url_name=request.resolver_match.url_name %}
+    <nav class="primary-nav" id="primary-nav" data-primary-nav aria-label="Primary">
+      <a
+        class="primary-nav__link{% if url_name == 'solutions' %} is-active{% endif %}"
+        href="{% url 'core:solutions' %}"
+        {% if url_name == 'solutions' %}aria-current="page"{% endif %}
+      >Solutions</a>
+
+      <div class="primary-nav__item primary-nav__item--dropdown{% if url_name == 'portfolio' or url_name == 'property_detail' %} is-active{% endif %}" data-nav-dropdown>
+        <button
+          class="primary-nav__link primary-nav__trigger{% if url_name == 'portfolio' or url_name == 'property_detail' %} is-active{% endif %}"
+          type="button"
+          aria-expanded="false"
+          aria-haspopup="true"
+          data-nav-dropdown-trigger
+        >
+          Properties
+          <svg class="primary-nav__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M2.5 4.5L6 8l3.5-3.5"/>
+          </svg>
+        </button>
+        <div class="primary-nav__dropdown" data-nav-dropdown-panel hidden>
+          {% for prop in nav_properties %}
+          <a
+            href="{% url 'core:property_detail' prop.slug %}"
+            {% if request.resolver_match.kwargs.slug == prop.slug %}aria-current="page" class="is-active"{% endif %}
+          >{{ prop.short_name }}</a>
+          {% endfor %}
+          <a
+            href="{% url 'core:portfolio' %}"
+            {% if url_name == 'portfolio' %}aria-current="page" class="is-active"{% endif %}
+          >All properties</a>
+        </div>
+      </div>
+
+      <a
+        class="primary-nav__link{% if url_name == 'about' %} is-active{% endif %}"
+        href="{% url 'core:about' %}"
+        {% if url_name == 'about' %}aria-current="page"{% endif %}
+      >About</a>
+      <a
+        class="primary-nav__link{% if url_name == 'insights' or url_name == 'insight_detail' %} is-active{% endif %}"
+        href="{% url 'core:insights' %}"
+        {% if url_name == 'insights' or url_name == 'insight_detail' %}aria-current="page"{% endif %}
+      >Insights</a>
+
+      <a class="btn btn--primary primary-nav__cta{% if url_name == 'contact' %} is-active{% endif %}" href="{% url 'core:contact' %}?tab=owner"{% if url_name == 'contact' %} aria-current="page"{% endif %}>Partner With Us</a>
+    </nav>
+    {% endwith %}
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      data-nav-toggle
+    >
+      <span class="nav-toggle__line nav-toggle__line--top" aria-hidden="true"></span>
+      <span class="nav-toggle__line nav-toggle__line--mid" aria-hidden="true"></span>
+      <span class="nav-toggle__line nav-toggle__line--bot" aria-hidden="true"></span>
+      <span class="visually-hidden">Open menu</span>
+    </button>
+  </div>
+</header>
+
+<button type="button" class="nav-overlay" data-nav-overlay hidden aria-label="Close menu"></button>
+
+<div class="mobile-cta-bar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="{% url 'core:contact' %}?tab=owner">Partner With Us</a>
+</div>
