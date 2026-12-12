@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.db import DatabaseError
 from django.templatetags.static import static
 
 from .models import Property
@@ -28,10 +29,16 @@ def site_nav(request):
     ]
     social_links = [item for item in social_links if item["url"]]
 
+    try:
+        nav_properties = list(
+            Property.objects.filter(is_published=True).select_related("category")
+        )
+    except DatabaseError:
+        # Migrations not applied yet — keep the site from hard-crashing.
+        nav_properties = []
+
     return {
-        "nav_properties": Property.objects.filter(is_published=True).select_related(
-            "category"
-        ),
+        "nav_properties": nav_properties,
         "partnerships_email": settings.PARTNERSHIPS_EMAIL,
         "reservations_email": settings.RESERVATIONS_EMAIL,
         "contact_phone": contact_phone,

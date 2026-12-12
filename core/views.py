@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.core.mail import send_mail
+from django.db import DatabaseError
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -19,16 +20,28 @@ from .models import (
 from .ratelimit import client_ip, is_rate_limited
 
 
+def _qs(model, **filters):
+    """Evaluate a queryset; return [] if migrations have not been applied."""
+    try:
+        return list(model.objects.filter(**filters))
+    except DatabaseError:
+        return []
+
+
 def home(request):
+    try:
+        properties = list(
+            Property.objects.filter(is_published=True).select_related("category")
+        )
+    except DatabaseError:
+        properties = []
     return render(
         request,
         "core/home.html",
         {
-            "properties": Property.objects.filter(is_published=True).select_related(
-                "category"
-            ),
-            "testimonials": Testimonial.objects.filter(is_published=True),
-            "faqs": FAQ.objects.filter(is_published=True),
+            "properties": properties,
+            "testimonials": _qs(Testimonial, is_published=True),
+            "faqs": _qs(FAQ, is_published=True),
         },
     )
 

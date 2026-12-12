@@ -97,7 +97,9 @@ STORAGES = {
         "BACKEND": (
             "django.contrib.staticfiles.storage.StaticFilesStorage"
             if DEBUG
-            else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+            # Compressed (no strict manifest) — avoids hard 500s if a hashed
+            # reference is missing after deploy. Still gzip'd by WhiteNoise.
+            else "whitenoise.storage.CompressedStaticFilesStorage"
         ),
     },
 }
