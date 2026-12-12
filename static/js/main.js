@@ -15,15 +15,46 @@
     });
   };
 
+  let navScrollY = 0;
+  let navOpen = false;
+
+  const preventBackgroundTouch = (event) => {
+    if (!navOpen) return;
+    if (primaryNav && primaryNav.contains(event.target)) return;
+    if (toggle && toggle.contains(event.target)) return;
+    event.preventDefault();
+  };
+
   const setNavOpen = (open) => {
-    document.body.classList.toggle("nav-open", open);
+    const root = document.documentElement;
+    navOpen = open;
     toggle?.setAttribute("aria-expanded", String(open));
     primaryNav?.classList.toggle("is-open", open);
-    if (overlay) overlay.hidden = !open;
-    document.body.style.overflow = open ? "hidden" : "";
+
+    if (overlay) {
+      overlay.setAttribute("aria-hidden", String(!open));
+      overlay.tabIndex = open ? 0 : -1;
+    }
+
+    if (open) {
+      navScrollY = window.scrollY || window.pageYOffset || 0;
+      root.classList.add("nav-open");
+      document.body.classList.add("nav-open");
+      document.body.style.top = `-${navScrollY}px`;
+      document.addEventListener("touchmove", preventBackgroundTouch, {
+        passive: false,
+      });
+    } else {
+      document.removeEventListener("touchmove", preventBackgroundTouch);
+      root.classList.remove("nav-open");
+      document.body.classList.remove("nav-open");
+      document.body.style.top = "";
+      window.scrollTo(0, navScrollY);
+      closeDropdowns();
+    }
+
     const label = toggle?.querySelector(".visually-hidden");
     if (label) label.textContent = open ? "Close menu" : "Open menu";
-    if (!open) closeDropdowns();
   };
 
   if (toggle && primaryNav) {
@@ -33,13 +64,29 @@
     });
 
     overlay?.addEventListener("click", () => setNavOpen(false));
+    overlay?.addEventListener(
+      "touchmove",
+      (event) => {
+        event.preventDefault();
+      },
+      { passive: false }
+    );
 
     primaryNav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => setNavOpen(false));
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setNavOpen(false);
+      if (event.key === "Escape") {
+        const openDropdown = dropdowns.find((item) => item.classList.contains("is-open"));
+        if (openDropdown) {
+          const trigger = openDropdown.querySelector("[data-nav-dropdown-trigger]");
+          closeDropdowns();
+          trigger?.focus();
+          return;
+        }
+        setNavOpen(false);
+      }
     });
   }
 
@@ -48,14 +95,45 @@
     const panel = item.querySelector("[data-nav-dropdown-panel]");
     if (!trigger || !panel) return;
 
+    const openDropdown = () => {
+      closeDropdowns();
+      item.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+      panel.hidden = false;
+    };
+
     trigger.addEventListener("click", (event) => {
       event.stopPropagation();
       const willOpen = !item.classList.contains("is-open");
       closeDropdowns();
-      if (willOpen) {
-        item.classList.add("is-open");
-        trigger.setAttribute("aria-expanded", "true");
-        panel.hidden = false;
+      if (willOpen) openDropdown();
+    });
+
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openDropdown();
+        const firstLink = panel.querySelector("a");
+        firstLink?.focus();
+      }
+    });
+
+    panel.addEventListener("keydown", (event) => {
+      const links = [...panel.querySelectorAll("a")];
+      if (!links.length) return;
+      const index = links.indexOf(document.activeElement);
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        links[(index + 1) % links.length]?.focus();
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        links[(index - 1 + links.length) % links.length]?.focus();
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        links[0]?.focus();
+      } else if (event.key === "End") {
+        event.preventDefault();
+        links[links.length - 1]?.focus();
       }
     });
   });
@@ -391,6 +469,20 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeAllCustomSelects();
+  });
+
+  /* —— FAQ accordion: one open at a time —— */
+  const faqAccordions = document.querySelectorAll("[data-faq-accordion]");
+  faqAccordions.forEach((list) => {
+    const items = [...list.querySelectorAll("details.faq-item")];
+    items.forEach((item) => {
+      item.addEventListener("toggle", () => {
+        if (!item.open) return;
+        items.forEach((other) => {
+          if (other !== item) other.open = false;
+        });
+      });
+    });
   });
 
   /* —— Simple gallery lightbox —— */

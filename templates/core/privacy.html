@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy | Mokawa Group{% endblock %}
+{% block meta_description %}How Mokawa Group collects and uses information submitted through this website.{% endblock %}
+{% block body_class %}page-legal{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <h1 class="page-hero__title">Privacy policy</h1>
+    <p class="page-hero__sub">
+      How we handle information you send through mokawagroup.com.
+    </p>
+  </div>
+</section>
+
+<section class="section legal-doc">
+  <div class="container">
+    <div class="legal-doc__inner">
+    <p class="legal-doc__updated">Last updated: March 2026</p>
+
+    <h2>Who we are</h2>
+    <p>
+      Mokawa Group operates this website to explain our hospitality leasing and management
+      services and to receive inquiries from property owners and guests. Contact:
+      <a href="mailto:{{ partnerships_email }}">{{ partnerships_email }}</a>.
+    </p>
+
+    <h2>What we collect</h2>
+    <p>When you use a contact form, we collect the details you provide, which may include:</p>
+    <ul>
+      <li>Name, email address, and phone / WhatsApp number</li>
+      <li>Property details or booking preferences</li>
+      <li>Any message or note you choose to send</li>
+    </ul>
+    <p>
+      We also receive standard technical data from your browser (such as IP address and
+      user agent) that our servers and security controls may log to protect the site.
+    </p>
+
+    <h2>How we use it</h2>
+    <p>We use submitted information to:</p>
+    <ul>
+      <li>Respond to owner partnership and guest booking inquiries</li>
+      <li>Follow up on property assessments or reservation requests</li>
+      <li>Improve site reliability and prevent spam or abuse</li>
+    </ul>
+    <p>We do not sell your personal information.</p>
+
+    <h2>Sharing</h2>
+    <p>
+      Inquiries are handled by Mokawa Group. We may use email and hosting providers to
+      operate the site and deliver messages. Those providers process data only to provide
+      their service to us.
+    </p>
+
+    <h2>Retention</h2>
+    <p>
+      We keep inquiry records as long as needed to respond and manage the relationship,
+      and as required for legitimate business or legal purposes. You can ask us to update
+      or delete your contact details by emailing
+      <a href="mailto:{{ partnerships_email }}">{{ partnerships_email }}</a>.
+    </p>
+
+    <h2>Security</h2>
+    <p>
+      We use reasonable technical and organisational measures to protect information in
+      transit and at rest. No method of transmission over the internet is fully secure.
+    </p>
+
+    <h2>Your choices</h2>
+    <p>
+      You can choose not to submit a form. For questions about this policy or your data,
+      email <a href="mailto:{{ partnerships_email }}">{{ partnerships_email }}</a>.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      We may update this policy as our practices or legal requirements change. The
+      “Last updated” date above will reflect the latest revision.
+    </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

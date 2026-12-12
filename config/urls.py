@@ -1,10 +1,10 @@
 from django.conf import settings
-from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
 from django.http import HttpResponse
 from django.shortcuts import render
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.static import serve
 
 from core.sitemaps import sitemaps
 
@@ -42,8 +42,15 @@ urlpatterns = [
     path("", include("core.urls")),
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Local FileSystemStorage media. django.conf.urls.static.static() is a no-op when
+# DEBUG=False, so serve media explicitly for runserver/ngrok. Prefer nginx/S3 in prod.
+urlpatterns += [
+    re_path(
+        r"^media/(?P<path>.*)$",
+        serve,
+        {"document_root": settings.MEDIA_ROOT},
+    ),
+]
 
 handler404 = "config.urls.page_not_found"
 handler500 = "config.urls.server_error"

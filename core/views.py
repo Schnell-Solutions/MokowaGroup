@@ -56,6 +56,14 @@ def solutions(request):
     )
 
 
+def privacy(request):
+    return render(request, "core/privacy.html")
+
+
+def terms(request):
+    return render(request, "core/terms.html")
+
+
 def portfolio(request):
     categories = [{"id": "all", "label": "All Properties"}] + [
         {"id": cat.slug, "label": cat.label}
@@ -285,6 +293,19 @@ def _style_form(form):
         existing = field.widget.attrs.get("class", "")
         field.widget.attrs["class"] = f"{existing} {css}".strip()
         field.widget.attrs.setdefault("placeholder", field.label)
+
+        bound = form[name]
+        error_id = f"{bound.id_for_label}-error"
+        described_by = []
+        existing_described = field.widget.attrs.get("aria-describedby", "")
+        if existing_described:
+            described_by.extend(existing_described.split())
+        if bound.errors:
+            field.widget.attrs["aria-invalid"] = "true"
+            if error_id not in described_by:
+                described_by.append(error_id)
+        if described_by:
+            field.widget.attrs["aria-describedby"] = " ".join(described_by)
 
 
 def _send_inquiry_email(*, subject, recipient, cleaned):

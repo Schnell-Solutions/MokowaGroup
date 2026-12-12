@@ -27,6 +27,8 @@ class StaticViewSitemap(AbsoluteSitemap):
             "core:portfolio",
             "core:insights",
             "core:contact",
+            "core:privacy",
+            "core:terms",
         ]
 
     def location(self, item):

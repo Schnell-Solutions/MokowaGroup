@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Use | Mokawa Group{% endblock %}
+{% block meta_description %}Terms for using the Mokawa Group website and submitting inquiries.{% endblock %}
+{% block body_class %}page-legal{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <h1 class="page-hero__title">Terms of use</h1>
+    <p class="page-hero__sub">
+      Ground rules for using this website and the information on it.
+    </p>
+  </div>
+</section>
+
+<section class="section legal-doc">
+  <div class="container">
+    <div class="legal-doc__inner">
+    <p class="legal-doc__updated">Last updated: March 2026</p>
+
+    <h2>Agreement</h2>
+    <p>
+      By using mokawagroup.com you agree to these terms. If you do not agree, do not use
+      the site. For partnership or booking questions, contact
+      <a href="mailto:{{ partnerships_email }}">{{ partnerships_email }}</a>
+      or <a href="mailto:{{ reservations_email }}">{{ reservations_email }}</a>.
+    </p>
+
+    <h2>What this site is for</h2>
+    <p>
+      This website describes Mokawa Group’s hospitality leasing, management, and
+      turnaround services and lets owners and guests send inquiries. Content is for
+      general information. It is not a binding offer, lease, management agreement, or
+      booking confirmation.
+    </p>
+
+    <h2>Inquiries and forms</h2>
+    <p>
+      Submitting a form does not create a contract. We aim to reply within one business
+      day, but response times can vary. Any partnership or stay is confirmed only in a
+      separate written agreement or confirmed reservation.
+    </p>
+
+    <h2>Accuracy</h2>
+    <p>
+      We work to keep information current, including property descriptions. Details can
+      change. Confirm critical facts with us before relying on them for commercial or
+      travel decisions.
+    </p>
+
+    <h2>Intellectual property</h2>
+    <p>
+      Text, branding, and site design on this website belong to Mokawa Group or our
+      licensors. You may not copy or reuse them for commercial purposes without permission.
+    </p>
+
+    <h2>Acceptable use</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>Misuse forms, attempt to disrupt the site, or probe for vulnerabilities</li>
+      <li>Submit false, harmful, or unlawful content</li>
+      <li>Scrape or harvest contact data for unsolicited marketing</li>
+    </ul>
+
+    <h2>Limitation of liability</h2>
+    <p>
+      To the fullest extent permitted by law, Mokawa Group is not liable for losses
+      arising from use of this website or reliance on its content, except where liability
+      cannot be excluded. Nothing on this site limits rights you have that cannot be
+      waived under applicable law.
+    </p>
+
+    <h2>Privacy</h2>
+    <p>
+      How we handle personal information is described in our
+      <a href="{% url 'core:privacy' %}">privacy policy</a>.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      We may update these terms from time to time. Continued use of the site after changes
+      means you accept the revised terms. The “Last updated” date above shows the latest
+      revision.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about these terms:
+      <a href="mailto:{{ partnerships_email }}">{{ partnerships_email }}</a>.
+    </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

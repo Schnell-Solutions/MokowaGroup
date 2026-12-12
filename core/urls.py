@@ -13,4 +13,6 @@ urlpatterns = [
     path("insights/", views.insights, name="insights"),
     path("insights/<slug:slug>/", views.insight_detail, name="insight_detail"),
     path("contact/", views.contact, name="contact"),
+    path("privacy/", views.privacy, name="privacy"),
+    path("terms/", views.terms, name="terms"),
 ]

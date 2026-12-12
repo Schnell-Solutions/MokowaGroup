@@ -60,7 +60,7 @@
           <input type="hidden" name="form_type" value="owner">
 
           {% if owner_form.non_field_errors %}
-          <div class="form-errors">{{ owner_form.non_field_errors }}</div>
+          <div class="form-errors" role="alert">{{ owner_form.non_field_errors }}</div>
           {% endif %}
 
           <div class="form-grid">
@@ -71,44 +71,45 @@
             <div class="field">
               <label for="{{ owner_form.full_name.id_for_label }}">{{ owner_form.full_name.label }}</label>
               {{ owner_form.full_name }}
-              {{ owner_form.full_name.errors }}
+              {% include "partials/field_errors.html" with field=owner_form.full_name %}
             </div>
             <div class="field">
               <label for="{{ owner_form.email.id_for_label }}">{{ owner_form.email.label }}</label>
               {{ owner_form.email }}
-              {{ owner_form.email.errors }}
+              {% include "partials/field_errors.html" with field=owner_form.email %}
             </div>
             <div class="field">
               <label for="{{ owner_form.phone.id_for_label }}">{{ owner_form.phone.label }}</label>
               {{ owner_form.phone }}
-              {{ owner_form.phone.errors }}
+              {% include "partials/field_errors.html" with field=owner_form.phone %}
             </div>
             <div class="field">
               <label for="{{ owner_form.property_name.id_for_label }}">{{ owner_form.property_name.label }}</label>
               {{ owner_form.property_name }}
-              {{ owner_form.property_name.errors }}
+              {% include "partials/field_errors.html" with field=owner_form.property_name %}
             </div>
             <div class="field">
               <label for="{{ owner_form.room_count.id_for_label }}">{{ owner_form.room_count.label }}</label>
               {{ owner_form.room_count }}
-              {{ owner_form.room_count.errors }}
+              {% include "partials/field_errors.html" with field=owner_form.room_count %}
             </div>
             <div class="field">
               <label for="{{ owner_form.interest.id_for_label }}">{{ owner_form.interest.label }}</label>
               {{ owner_form.interest }}
-              {{ owner_form.interest.errors }}
+              {% include "partials/field_errors.html" with field=owner_form.interest %}
             </div>
             <div class="field field--full">
               <label for="{{ owner_form.note.id_for_label }}">{{ owner_form.note.label }}</label>
               {{ owner_form.note }}
-              {{ owner_form.note.errors }}
+              {% include "partials/field_errors.html" with field=owner_form.note %}
             </div>
           </div>
 
           <div class="form-footer">
-            <button class="btn btn--primary" type="submit">Send property note</button>
-            <p class="form-note">
+            <button class="btn btn--primary" type="submit" aria-describedby="owner-form-note">Send property note</button>
+            <p class="form-note" id="owner-form-note">
               Confidential. Founders reply within one business day with further detail and next steps.
+              See our <a href="{% url 'core:privacy' %}">privacy policy</a>.
             </p>
           </div>
         </form>
@@ -127,7 +128,7 @@
           <input type="hidden" name="form_type" value="guest">
 
           {% if guest_form.non_field_errors %}
-          <div class="form-errors">{{ guest_form.non_field_errors }}</div>
+          <div class="form-errors" role="alert">{{ guest_form.non_field_errors }}</div>
           {% endif %}
 
           <div class="form-grid">
@@ -138,54 +139,55 @@
             <div class="field field--full">
               <label for="{{ guest_form.property_interest.id_for_label }}">{{ guest_form.property_interest.label }}</label>
               {{ guest_form.property_interest }}
-              {{ guest_form.property_interest.errors }}
+              {% include "partials/field_errors.html" with field=guest_form.property_interest %}
             </div>
             <div class="field">
               <label for="{{ guest_form.check_in.id_for_label }}">{{ guest_form.check_in.label }}</label>
               {{ guest_form.check_in }}
-              {{ guest_form.check_in.errors }}
+              {% include "partials/field_errors.html" with field=guest_form.check_in %}
             </div>
             <div class="field">
               <label for="{{ guest_form.check_out.id_for_label }}">{{ guest_form.check_out.label }}</label>
               {{ guest_form.check_out }}
-              {{ guest_form.check_out.errors }}
+              {% include "partials/field_errors.html" with field=guest_form.check_out %}
             </div>
             <div class="field">
               <label for="{{ guest_form.guest_count.id_for_label }}">{{ guest_form.guest_count.label }}</label>
               {{ guest_form.guest_count }}
-              {{ guest_form.guest_count.errors }}
+              {% include "partials/field_errors.html" with field=guest_form.guest_count %}
             </div>
             <div class="field">
               <label for="{{ guest_form.inquiry_type.id_for_label }}">{{ guest_form.inquiry_type.label }}</label>
               {{ guest_form.inquiry_type }}
-              {{ guest_form.inquiry_type.errors }}
+              {% include "partials/field_errors.html" with field=guest_form.inquiry_type %}
             </div>
             <div class="field">
               <label for="{{ guest_form.full_name.id_for_label }}">{{ guest_form.full_name.label }}</label>
               {{ guest_form.full_name }}
-              {{ guest_form.full_name.errors }}
+              {% include "partials/field_errors.html" with field=guest_form.full_name %}
             </div>
             <div class="field">
               <label for="{{ guest_form.phone.id_for_label }}">{{ guest_form.phone.label }}</label>
               {{ guest_form.phone }}
-              {{ guest_form.phone.errors }}
+              {% include "partials/field_errors.html" with field=guest_form.phone %}
             </div>
             <div class="field field--full">
               <label for="{{ guest_form.email.id_for_label }}">{{ guest_form.email.label }}</label>
               {{ guest_form.email }}
-              {{ guest_form.email.errors }}
+              {% include "partials/field_errors.html" with field=guest_form.email %}
             </div>
             <div class="field field--full">
               <label for="{{ guest_form.message.id_for_label }}">{{ guest_form.message.label }}</label>
               {{ guest_form.message }}
-              {{ guest_form.message.errors }}
+              {% include "partials/field_errors.html" with field=guest_form.message %}
             </div>
           </div>
 
           <div class="form-footer">
-            <button class="btn btn--primary" type="submit">Request reservation</button>
-            <p class="form-note">
-              We’ll confirm availability and reply within one business day. Prefer WhatsApp? Use the number beside this form.
+            <button class="btn btn--primary" type="submit" aria-describedby="guest-form-note">Request reservation</button>
+            <p class="form-note" id="guest-form-note">
+              We’ll confirm availability and reply within one business day{% if contact_phone %}. Prefer WhatsApp? Use the number beside this form{% endif %}.
+              See our <a href="{% url 'core:privacy' %}">privacy policy</a>.
             </p>
           </div>
         </form>
@@ -211,10 +213,12 @@
             <span>Reservations</span>
             <a href="mailto:{{ reservations_email }}">{{ reservations_email }}</a>
           </li>
+          {% if contact_phone %}
           <li>
             <span>Phone / WhatsApp</span>
-            <a href="tel:+254700000000">+254 700 000 000</a>
+            <a href="tel:{{ contact_phone }}">{{ contact_phone_display }}</a>
           </li>
+          {% endif %}
         </ul>
       </div>
     </aside>

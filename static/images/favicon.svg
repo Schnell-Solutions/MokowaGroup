@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mokawa Group">
+  <rect width="64" height="64" rx="10" fill="#3b1f0a"/>
+  <path
+    fill="#f4f5f0"
+    d="M14 46V18.5h6.2l7.4 16.8L35 18.5h6.2V46h-5.4V28.2L29.4 46h-4.6L18.4 28.2V46H14z"
+  />
+  <path
+    fill="#c9a227"
+    d="M32 10.5l2.1 4.2 4.6.7-3.3 3.2.8 4.6L32 21.1l-4.2 2.1.8-4.6-3.3-3.2 4.6-.7L32 10.5z"
+  />
+</svg>

@@ -20,7 +20,7 @@ env = environ.Env(
     ADMIN_LOGIN_RATE_WINDOW=(int, 600),
 )
 
-environ.Env.read_env(BASE_DIR / ".env")
+environ.Env.read_env(BASE_DIR / ".env", overwrite=True)
 
 SECRET_KEY = env("SECRET_KEY")
 DEBUG = env("DEBUG")
@@ -116,6 +116,13 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@mokawagroup.com"
 PARTNERSHIPS_EMAIL = env("PARTNERSHIPS_EMAIL", default="partnerships@mokawagroup.com")
 RESERVATIONS_EMAIL = env("RESERVATIONS_EMAIL", default="reservations@mokawagroup.com")
 
+# Optional public contact channels — leave blank until real values exist (templates hide empties).
+CONTACT_PHONE = env("CONTACT_PHONE", default="")
+CONTACT_PHONE_DISPLAY = env("CONTACT_PHONE_DISPLAY", default="")
+SOCIAL_LINKEDIN = env("SOCIAL_LINKEDIN", default="")
+SOCIAL_FACEBOOK = env("SOCIAL_FACEBOOK", default="")
+SOCIAL_INSTAGRAM = env("SOCIAL_INSTAGRAM", default="")
+
 # Public site URL for canonical/OG/sitemap absolute links (no trailing slash).
 SITE_URL = env("SITE_URL", default="https://mokawagroup.com")
 SITE_NAME = "Mokawa Group"
@@ -151,12 +158,15 @@ SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
 
 if not DEBUG:
+    # Keep False for local/ngrok HTTP; enable only behind real HTTPS.
     SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
-    SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=31536000)
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    SECURE_HSTS_PRELOAD = True
+    SESSION_COOKIE_SECURE = SECURE_SSL_REDIRECT
+    CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT
+    SECURE_HSTS_SECONDS = (
+        env.int("SECURE_HSTS_SECONDS", default=31536000) if SECURE_SSL_REDIRECT else 0
+    )
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = SECURE_SSL_REDIRECT
+    SECURE_HSTS_PRELOAD = SECURE_SSL_REDIRECT
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 else:
     SECURE_SSL_REDIRECT = False

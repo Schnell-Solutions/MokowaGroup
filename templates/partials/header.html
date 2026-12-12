@@ -18,7 +18,7 @@
         class="primary-nav__link{% if url_name == 'solutions' %} is-active{% endif %}"
         href="{% url 'core:solutions' %}"
         {% if url_name == 'solutions' %}aria-current="page"{% endif %}
-      >Solutions</a>
+      >Partnerships</a>
 
       <div class="primary-nav__item primary-nav__item--dropdown{% if url_name == 'portfolio' or url_name == 'property_detail' %} is-active{% endif %}" data-nav-dropdown>
         <button
@@ -52,13 +52,18 @@
         href="{% url 'core:about' %}"
         {% if url_name == 'about' %}aria-current="page"{% endif %}
       >About</a>
-      <a
-        class="primary-nav__link{% if url_name == 'insights' or url_name == 'insight_detail' %} is-active{% endif %}"
-        href="{% url 'core:insights' %}"
-        {% if url_name == 'insights' or url_name == 'insight_detail' %}aria-current="page"{% endif %}
-      >Insights</a>
 
-      <a class="btn btn--primary primary-nav__cta{% if url_name == 'contact' %} is-active{% endif %}" href="{% url 'core:contact' %}?tab=owner"{% if url_name == 'contact' %} aria-current="page"{% endif %}>Partner With Us</a>
+      <a
+        class="primary-nav__link primary-nav__link--secondary{% if url_name == 'contact' and request.GET.tab == 'guest' %} is-active{% endif %}"
+        href="{% url 'core:contact' %}?tab=guest"
+        {% if url_name == 'contact' and request.GET.tab == 'guest' %}aria-current="page"{% endif %}
+      >Book a Stay</a>
+
+      <a
+        class="btn btn--primary primary-nav__cta{% if url_name == 'contact' and request.GET.tab != 'guest' %} is-active{% endif %}"
+        href="{% url 'core:contact' %}?tab=owner"
+        {% if url_name == 'contact' and request.GET.tab != 'guest' %}aria-current="page"{% endif %}
+      >Partner With Us</a>
     </nav>
     {% endwith %}
 
@@ -77,8 +82,23 @@
   </div>
 </header>
 
-<button type="button" class="nav-overlay" data-nav-overlay hidden aria-label="Close menu"></button>
+<button
+  type="button"
+  class="nav-overlay"
+  data-nav-overlay
+  aria-label="Close menu"
+  aria-hidden="true"
+  tabindex="-1"
+></button>
 
-<div class="mobile-cta-bar" aria-label="Quick actions">
+{% with url_name=request.resolver_match.url_name %}
+<div class="mobile-cta-bar" aria-label="Quick actions" data-mobile-cta>
+  {% if url_name == 'property_detail' %}
+  <a class="btn btn--primary" href="{% url 'core:contact' %}?tab=guest&amp;property={{ request.resolver_match.kwargs.slug }}">Book a Stay</a>
+  {% elif url_name == 'portfolio' %}
+  <a class="btn btn--primary" href="{% url 'core:contact' %}?tab=guest">Book a Stay</a>
+  {% else %}
   <a class="btn btn--primary" href="{% url 'core:contact' %}?tab=owner">Partner With Us</a>
+  {% endif %}
 </div>
+{% endwith %}
