@@ -42,9 +42,9 @@ TEAM_SEED = [
         "initials": "MM",
         "role": "CEO & Founder",
         "bio": (
-            "Visionary leader with extensive experience in hospitality management and "
-            "strategic property development. Martin founded Mokawa Group with the mission "
-            "to transform underutilized hospitality assets across Kenya into thriving destinations."
+            "Hospitality operator with deep experience in hotel management and "
+            "property partnerships. Martin started Mokawa Group to help owners "
+            "across Kenya get more from buildings that were not being run well."
         ),
         "photo": "images/team/martin-founder.webp",
         "photo_alt": "Martin Muriithi Wanyiri, CEO and Founder of Mokawa Group",
@@ -60,8 +60,8 @@ TEAM_SEED = [
         "initials": "MW",
         "role": "Head of Operations",
         "bio": (
-            "Operations expert ensuring exceptional guest experiences across all Mokawa properties. "
-            "Mary oversees daily operations, staff training, and quality standards implementation."
+            "Operations lead focused on guest experience across Mokawa properties. "
+            "Mary oversees daily running, staff training, and the standards guests feel on site."
         ),
         "photo": "images/team/wanjiku-founder.webp",
         "photo_alt": "Mary Wanjiku, Head of Operations at Mokawa Group",
@@ -78,9 +78,9 @@ FAQ_SEED = [
     {
         "question": "Do you buy hotels, or only run them?",
         "answer": (
-            "We operate. Master lease, management, or a focused turnaround—"
-            "depending on how much risk you want to keep. If buying ever makes "
-            "sense later, that is a separate conversation."
+            "We operate. That can mean a master lease, management, or a focused "
+            "turnaround, depending on how involved you want to stay. Buying is "
+            "a different conversation if it ever makes sense later."
         ),
         "sort_order": 1,
     },
@@ -96,9 +96,9 @@ FAQ_SEED = [
     {
         "question": "How long before we see the property move?",
         "answer": (
-            "Early wins show up in the first ninety days—pricing, staffing, and "
-            "guest basics. Deeper cost and channel work usually settles over two "
-            "to three quarters. We set that timeline with you up front."
+            "Early gains often show in the first ninety days on pricing, staffing, "
+            "and guest basics. Deeper cost and channel work usually settles over "
+            "two to three quarters. We agree that timeline with you up front."
         ),
         "sort_order": 3,
     },
@@ -106,8 +106,8 @@ FAQ_SEED = [
         "question": "What kind of properties do you take on?",
         "answer": (
             "Hotels, resorts, and serviced apartments across Kenya where the "
-            "bones are sound and the owner wants a clear operating partner. We "
-            "say no when the fit is wrong—better early than after a bad start."
+            "building is sound and the owner wants a clear operating partner. We "
+            "decline early when the fit is not right, before either side invests heavily."
         ),
         "sort_order": 4,
     },
@@ -115,8 +115,8 @@ FAQ_SEED = [
         "question": "Can guests book directly with Mokawa?",
         "answer": (
             "Yes. Each property has its own page, and Book a Stay goes to our "
-            "guest desk. We still work with OTAs where they help fill rooms—we "
-            "just do not lean on them as the only channel."
+            "guest desk. We still use OTAs where they help fill rooms, but they "
+            "are not the only channel we rely on."
         ),
         "sort_order": 5,
     },
@@ -127,7 +127,7 @@ TESTIMONIAL_SEED = [
         "name": "James Kariuki",
         "role": "Owner · Coastal boutique resort, Malindi",
         "quote": (
-            "Rent lands on the date we agreed. I still get the monthly pack, "
+            "Rent lands on the date we agreed. I still get the monthly report, "
             "but I am no longer chasing the manager for answers at midnight."
         ),
         "sort_order": 1,
@@ -136,8 +136,8 @@ TESTIMONIAL_SEED = [
         "name": "Amina Wanjiru",
         "role": "Owner · Serviced apartments, Nairobi",
         "quote": (
-            "We kept ownership and the upside. Mokawa took the daily load—"
-            "pricing, staffing, and the guest floor—so the property stopped drifting."
+            "We kept ownership and the upside. Mokawa took the daily load on "
+            "pricing, staffing, and the guest floor, so the property stopped drifting."
         ),
         "sort_order": 2,
     },
@@ -171,27 +171,27 @@ COMPARISON_SEED = [
     },
     {
         "criteria": "Best Suited For",
-        "lease": "Passive landlords seeking predictable yield",
-        "management": "Investors seeking maximum long-term asset upside",
+        "lease": "Owners who want predictable rent with less daily load",
+        "management": "Owners who want upside and stay close to the numbers",
     },
 ]
 
 ROADMAP_SEED = [
     {
         "title": "Asset review",
-        "copy": "We look at location, condition, current trading, and what you want from the building—under NDA.",
+        "copy": "We look at location, condition, current trading, and what you want from the building, under NDA.",
     },
     {
         "title": "Numbers and term sheet",
-        "copy": "Lease or management scenarios, clear rent or fees, responsibilities, and reporting—written before anyone signs.",
+        "copy": "Lease or management scenarios, clear rent or fees, responsibilities, and reporting, written before anyone signs.",
     },
     {
         "title": "Contract and handover",
-        "copy": "Legal close, inventory take-on, staff transition, and operational control transfer.",
+        "copy": "Legal close, inventory take on, staff transition, and operational control transfer.",
     },
     {
-        "title": "Live rooms and monthly packs",
-        "copy": "Distribution live, standards on the floor, and monthly packs covering occupancy, rate, costs, and cash.",
+        "title": "Live rooms and monthly reports",
+        "copy": "Channels live, standards on the floor, and monthly reports covering occupancy, rate, costs, and cash.",
     },
 ]
 
@@ -368,23 +368,23 @@ class Command(BaseCommand):
     def _seed_testimonials(self):
         for item in TESTIMONIAL_SEED:
             models.Testimonial.objects.update_or_create(
-                name=item["name"],
+                sort_order=item["sort_order"],
                 defaults={
+                    "name": item["name"],
                     "quote": item["quote"],
                     "role": item["role"],
                     "is_published": True,
-                    "sort_order": item["sort_order"],
                 },
             )
 
     def _seed_faqs(self):
         for item in FAQ_SEED:
             models.FAQ.objects.update_or_create(
-                question=item["question"],
+                sort_order=item["sort_order"],
                 defaults={
+                    "question": item["question"],
                     "answer": item["answer"],
                     "is_published": True,
-                    "sort_order": item["sort_order"],
                 },
             )
 
@@ -400,9 +400,9 @@ class Command(BaseCommand):
             )
         for index, step in enumerate(ROADMAP_SEED, start=1):
             models.RoadmapStep.objects.update_or_create(
-                title=step["title"],
+                sort_order=index,
                 defaults={
+                    "title": step["title"],
                     "copy": step["copy"],
-                    "sort_order": index,
                 },
             )

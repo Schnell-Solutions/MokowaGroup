@@ -1,4 +1,46 @@
 (() => {
+  /* —— Page-change scroll: land at top cleanly on phones —— */
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  const resetScrollTop = () => {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  };
+
+  if (!window.location.hash) {
+    resetScrollTop();
+    requestAnimationFrame(resetScrollTop);
+  }
+
+  window.addEventListener("pageshow", (event) => {
+    // Avoid bfcache restoring a mid-page offset on forward navigations.
+    if (!window.location.hash) {
+      resetScrollTop();
+    }
+    if (event.persisted && document.body.classList.contains("nav-open")) {
+      document.documentElement.classList.remove("nav-open");
+      document.body.classList.remove("nav-open");
+      document.body.style.top = "";
+    }
+  });
+
+  /* Same-page anchors keep a short smooth scroll */
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = link.getAttribute("href");
+    if (!id || id === "#") return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    event.preventDefault();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    history.pushState(null, "", id);
+  });
+
   /* —— Primary navbar + Properties dropdown —— */
   const toggle = document.querySelector("[data-nav-toggle]");
   const primaryNav = document.querySelector("[data-primary-nav]");

@@ -185,7 +185,7 @@
       >
         <img
           src="{{ item.image.url }}"
-          alt="{{ property.name }} — photo {{ forloop.counter }}"
+          alt="{{ property.name }}, photo {{ forloop.counter }}"
           width="1200"
           height="900"
           loading="lazy"
@@ -234,7 +234,7 @@
   <div class="cta-banner__shell cta-banner__inner">
     <div>
       <p class="cta-banner__sub">Ready to book, or looking at a property like this?</p>
-      <h2 id="prop-cta-heading" class="cta-banner__title">Send a note — we’ll take the next step.</h2>
+      <h2 id="prop-cta-heading" class="cta-banner__title">Send a note and we will take the next step.</h2>
     </div>
     <div class="prop-cta__actions">
       <a class="btn btn--primary cta-banner__btn" href="{% url 'core:contact' %}?tab=guest&amp;property={{ property.slug }}">Book a Stay</a>

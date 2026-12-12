@@ -8,7 +8,7 @@ PROPERTIES = [{'slug': 'silver-rock-boutique-resort',
   'category_label': 'Coastal Resort',
   'keys': '24 keys',
   'meta': 'Coastal Resort · Boutique stay',
-  'summary': 'A small beachfront resort in Malindi—rooms near the water, a proper restaurant, and '
+  'summary': 'A small beachfront resort in Malindi with rooms near the water, a proper restaurant, and '
              'quiet nights when you want them.',
   'media_class': 'coastal',
   'image': 'images/properties/silver-rock.webp',
@@ -20,16 +20,16 @@ PROPERTIES = [{'slug': 'silver-rock-boutique-resort',
             {'label': 'Dining', 'value': 'Beach restaurant & bar'},
             {'label': 'Events', 'value': 'Up to 60 guests'},
             {'label': 'Access', 'value': 'Malindi Airport ~25 min'}],
-  'guest_narrative': 'Silver Rock sits on the Malindi shoreline—low buildings, shade when you need '
+  'guest_narrative': 'Silver Rock sits on the Malindi shoreline with low buildings, shade when you need '
                      'it, and a kitchen that cooks for the coast rather than a generic hotel menu. '
-                     'People come for beach days, dinner that doesn’t rush them, and weekends that '
+                     'People come for beach days, dinner that does not rush them, and weekends that '
                      'feel quieter than the big resorts.',
   'guest_points': ['Rooms and suites with outdoor seating near the beach',
                    'Restaurant and terrace for lunch through late dinner',
                    'Transfers and local plans arranged on request'],
-  'proof': 'Rebuilt F&B, grew direct bookings, and kept the quieter months moving.',
-  'ops_highlight': 'We rebuilt the F&B offer, pushed more direct and corporate bookings, and added '
-                   'programming that keeps the property moving in the quieter months.',
+  'proof': 'Improved F&B, grew direct bookings, and kept quieter months more steady.',
+  'ops_highlight': 'We rebuilt the F&B offer, grew direct and corporate bookings, and added '
+                   'programming that keeps the property busier in quieter months.',
   'accommodations': [{'name': 'Garden Rooms',
                       'size': '32–38 m²',
                       'detail': 'Ground-level rooms opening to landscaped courtyards; king or twin '
@@ -80,9 +80,9 @@ PROPERTIES = [{'slug': 'silver-rock-boutique-resort',
   'guest_points': ['Standalone cottages with fireplace and veranda',
                    'Farm kitchen meals and outdoor boma dinners',
                    'Room for walks, lawn time, and small meetings'],
-  'proof': 'Locked cottage standards and opened a weekday retreat pipeline.',
-  'ops_highlight': 'We locked cottage SOPs, opened a weekday retreat pipeline, and tightened F&B '
-                   'costs so weekends don’t have to carry the whole month.',
+  'proof': 'Set cottage standards and built a steadier weekday retreat calendar.',
+  'ops_highlight': 'We set cottage standards, opened weekday retreat stays, and tightened F&B '
+                   'costs so weekends do not have to carry the whole month.',
   'accommodations': [{'name': 'Standard Cottage',
                       'size': '40 m²',
                       'detail': 'One-bedroom cottage with lounge, fireplace, and private veranda.',
@@ -114,7 +114,7 @@ PROPERTIES = [{'slug': 'silver-rock-boutique-resort',
   'keys': '18 apartments',
   'meta': 'Serviced Residences · Executive',
   'summary': 'Furnished apartments in Nairobi for work trips that run longer than a hotel '
-             'night—desk, kitchenette, housekeeping included.',
+             'night, with desk, kitchenette, and housekeeping included.',
   'media_class': 'urban',
   'image': 'images/properties/nairobi-urban.webp',
   'gallery': ['images/properties/nairobi-urban.webp',
@@ -126,14 +126,14 @@ PROPERTIES = [{'slug': 'silver-rock-boutique-resort',
             {'label': 'Workspace', 'value': 'In-unit desks'},
             {'label': 'Access', 'value': 'JKIA ~45–60 min'}],
   'guest_narrative': 'These are furnished apartments in Nairobi for people who need more than a '
-                     'hotel night—Wi-Fi that works, a desk, a kitchenette, and housekeeping that '
+                     'hotel night: wifi that works, a desk, a kitchenette, and housekeeping that '
                      'shows up without making a production of it.',
-  'guest_points': ['Studios and one-beds, ready to move into',
+  'guest_points': ['Studios and one beds, ready to move into',
                    'Housekeeping and linen on a set schedule',
                    'Nightly, weekly, or monthly stays'],
-  'proof': 'One desk for pricing and corporate accounts, with a clear monthly pack.',
+  'proof': 'One desk for pricing and corporate accounts, with a clear monthly report.',
   'ops_highlight': 'We run pricing and corporate accounts from one desk, and send owners a monthly '
-                   'pack on occupancy, ADR, and the costs that move.',
+                   'report on occupancy, rate, and the costs that move.',
   'accommodations': [{'name': 'Studio Residence',
                       'size': '28–32 m²',
                       'detail': 'Compact studio with kitchenette, workspace, and city outlook.',
