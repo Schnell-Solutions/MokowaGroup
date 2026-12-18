@@ -259,6 +259,8 @@ class TestimonialAdminForm(forms.ModelForm):
         help_texts = {
             "quote": "Owner quote on the home page. Keep it to 1–3 sentences.",
             "role": "Line under the name, e.g. Owner · Serviced apartments, Nairobi.",
+            "photo": "Optional owner photo shown beside the name.",
+            "related_property": "Property card shown next to this quote on Home.",
             "sort_order": "Lower numbers appear first on Home.",
         }
         widgets = {

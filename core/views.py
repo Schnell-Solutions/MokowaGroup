@@ -28,6 +28,15 @@ def _qs(model, **filters):
         return []
 
 
+def _testimonials():
+    try:
+        return list(
+            Testimonial.objects.filter(is_published=True).select_related("related_property")
+        )
+    except DatabaseError:
+        return []
+
+
 def home(request):
     try:
         properties = list(
@@ -40,7 +49,7 @@ def home(request):
         "core/home.html",
         {
             "properties": properties,
-            "testimonials": _qs(Testimonial, is_published=True),
+            "testimonials": _testimonials(),
             "faqs": _qs(FAQ, is_published=True),
         },
     )

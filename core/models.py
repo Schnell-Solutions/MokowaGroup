@@ -269,12 +269,28 @@ class ProofStat(TimeStampedModel):
         return f"{self.value} — {self.label}"
 
 
-class Testimonial(TimeStampedModel):
+class Testimonial(WebPImageModel, TimeStampedModel):
+    webp_image_fields = ("photo",)
+
     quote = models.TextField()
     name = models.CharField(max_length=120)
     role = models.CharField(
         max_length=200,
         help_text="Shown under the name, e.g. Owner · Coastal boutique resort, Malindi",
+    )
+    photo = models.ImageField(
+        upload_to="testimonials/",
+        blank=True,
+        help_text="Optional owner photo. JPG/PNG is stored as WebP automatically.",
+    )
+    related_property = models.ForeignKey(
+        "Property",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="testimonials",
+        verbose_name="property",
+        help_text="Property shown beside this quote on the home page.",
     )
     is_published = models.BooleanField(default=True)
     sort_order = models.PositiveIntegerField(default=0)
@@ -284,6 +300,15 @@ class Testimonial(TimeStampedModel):
 
     def __str__(self):
         return self.name
+
+    @property
+    def initials(self):
+        parts = [part for part in self.name.split() if part]
+        if not parts:
+            return "?"
+        if len(parts) == 1:
+            return parts[0][:2].upper()
+        return (parts[0][0] + parts[-1][0]).upper()
 
 
 class FAQ(TimeStampedModel):

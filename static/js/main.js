@@ -132,10 +132,16 @@
     });
   }
 
+  const canHoverOpenDropdown = () =>
+    window.matchMedia("(min-width: 960px)").matches &&
+    window.matchMedia("(hover: hover)").matches;
+
   dropdowns.forEach((item) => {
     const trigger = item.querySelector("[data-nav-dropdown-trigger]");
     const panel = item.querySelector("[data-nav-dropdown-panel]");
     if (!trigger || !panel) return;
+
+    let hoverCloseTimer = 0;
 
     const openDropdown = () => {
       closeDropdowns();
@@ -144,11 +150,37 @@
       panel.hidden = false;
     };
 
+    const scheduleHoverClose = () => {
+      window.clearTimeout(hoverCloseTimer);
+      hoverCloseTimer = window.setTimeout(() => {
+        if (item.contains(document.activeElement) && !canHoverOpenDropdown()) {
+          return;
+        }
+        if (item.matches(":hover")) return;
+        closeDropdowns();
+      }, 140);
+    };
+
     trigger.addEventListener("click", (event) => {
       event.stopPropagation();
+      if (canHoverOpenDropdown()) {
+        openDropdown();
+        return;
+      }
       const willOpen = !item.classList.contains("is-open");
       closeDropdowns();
       if (willOpen) openDropdown();
+    });
+
+    item.addEventListener("mouseenter", () => {
+      if (!canHoverOpenDropdown()) return;
+      window.clearTimeout(hoverCloseTimer);
+      openDropdown();
+    });
+
+    item.addEventListener("mouseleave", () => {
+      if (!canHoverOpenDropdown()) return;
+      scheduleHoverClose();
     });
 
     trigger.addEventListener("keydown", (event) => {
@@ -512,6 +544,44 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeAllCustomSelects();
   });
+
+  /* —— Owner testimonials: one at a time, random start per session —— */
+  const proofRoot = document.querySelector("[data-proof-carousel]");
+  if (proofRoot) {
+    const slides = [...proofRoot.querySelectorAll("[data-proof-slide]")];
+    const storageKey = "mokawa-proof-index";
+    let index = 0;
+
+    if (slides.length) {
+      const stored = sessionStorage.getItem(storageKey);
+      if (stored !== null && Number.isInteger(Number(stored))) {
+        index = ((Number(stored) % slides.length) + slides.length) % slides.length;
+      } else {
+        index = Math.floor(Math.random() * slides.length);
+      }
+
+      const show = (nextIndex) => {
+        index = ((nextIndex % slides.length) + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === index;
+          slide.classList.toggle("is-active", active);
+          slide.hidden = !active;
+        });
+        sessionStorage.setItem(storageKey, String(index));
+      };
+
+      show(index);
+
+      proofRoot.addEventListener("click", (event) => {
+        if (event.target.closest("[data-proof-prev]")) {
+          show(index - 1);
+        }
+        if (event.target.closest("[data-proof-next]")) {
+          show(index + 1);
+        }
+      });
+    }
+  }
 
   /* —— FAQ accordion: one open at a time —— */
   const faqAccordions = document.querySelectorAll("[data-faq-accordion]");

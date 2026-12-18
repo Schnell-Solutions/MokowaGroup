@@ -130,6 +130,7 @@ TESTIMONIAL_SEED = [
             "Rent lands on the date we agreed. I still get the monthly report, "
             "but I am no longer chasing the manager for answers at midnight."
         ),
+        "property_slug": "silver-rock-boutique-resort",
         "sort_order": 1,
     },
     {
@@ -139,6 +140,7 @@ TESTIMONIAL_SEED = [
             "We kept ownership and the upside. Mokawa took the daily load on "
             "pricing, staffing, and the guest floor, so the property stopped drifting."
         ),
+        "property_slug": "nairobi-urban-residences",
         "sort_order": 2,
     },
 ]
@@ -367,12 +369,16 @@ class Command(BaseCommand):
 
     def _seed_testimonials(self):
         for item in TESTIMONIAL_SEED:
+            property_obj = models.Property.objects.filter(
+                slug=item.get("property_slug")
+            ).first()
             models.Testimonial.objects.update_or_create(
                 sort_order=item["sort_order"],
                 defaults={
                     "name": item["name"],
                     "quote": item["quote"],
                     "role": item["role"],
+                    "related_property": property_obj,
                     "is_published": True,
                 },
             )

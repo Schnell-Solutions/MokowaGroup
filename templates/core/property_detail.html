@@ -70,22 +70,27 @@
 </section>
 
 {% if property.facts %}
+<div class="prop-cream-band">
 <section class="prop-facts" aria-label="Property quick facts">
-  <div class="prop-facts__shell">
-    <ul class="prop-facts__list">
-      {% for fact in property.facts %}
-      <li class="prop-facts__item">
-        <span class="prop-facts__value">{{ fact.value }}</span>
-        <span class="prop-facts__label">{{ fact.label }}</span>
-      </li>
-      {% endfor %}
-    </ul>
+  <div class="prop-facts__main">
+    <div class="prop-facts__shell">
+      <div class="prop-facts__card-wrapper">
+        <ul class="prop-facts__list">
+          {% for fact in property.facts %}
+          <li class="prop-facts__item">
+            <span class="prop-facts__value">{{ fact.value }}</span>
+            <span class="prop-facts__label">{{ fact.label }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 {% endif %}
 
 {% if property.guest_narrative or property.guest_points %}
-<section class="prop-stay section" aria-labelledby="prop-stay-heading">
+<section class="prop-stay section{% if property.facts %} prop-stay--after-facts{% endif %}" aria-labelledby="prop-stay-heading">
   <div class="prop-stay__shell">
     <div class="prop-stay__intro">
       <h2 id="prop-stay-heading" class="prop-stay__title">What the stay feels like</h2>
@@ -106,6 +111,9 @@
     {% endif %}
   </div>
 </section>
+{% endif %}
+{% if property.facts %}
+</div>
 {% endif %}
 
 {% if property.ops_highlight %}

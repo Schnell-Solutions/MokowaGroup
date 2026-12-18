@@ -389,7 +389,7 @@ class ProofStatAdmin(admin.ModelAdmin):
 @admin.register(models.Testimonial)
 class TestimonialAdmin(admin.ModelAdmin):
     form = admin_forms.TestimonialAdminForm
-    list_display = ("name", "role", "is_published", "sort_order")
+    list_display = ("name", "role", "related_property", "is_published", "sort_order")
     list_editable = ("is_published", "sort_order")
     list_display_links = ("name",)
     list_filter = (PublishedListFilter,)
@@ -403,7 +403,7 @@ class TestimonialAdmin(admin.ModelAdmin):
             None,
             {
                 "description": "Owner quotes on the home page “What owners say” section.",
-                "fields": ("quote", "name", "role", "is_published", "sort_order"),
+                "fields": ("quote", "name", "role", "photo", "related_property", "is_published", "sort_order"),
             },
         ),
         (
